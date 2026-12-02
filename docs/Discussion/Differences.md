@@ -36,7 +36,13 @@ that can be loaded by a web browser. See [Images](Images.md) for details.
 The following restrictions are temporary and will be relaxed before the first
 supported release:
 
- * Coord must be (and defaults to) "Pixel"
+ * Coord is "Pixel" (the default) or "Prop". Unlike ⎕WC, whose default is "Prop",
+   an eWC Form without Coord is "Pixel"; objects inside it take their parent's Coord
+   unless they set their own. With "Prop", Posn and Size are percentages of the
+   parent's interior (for a Form, of the browser window), and eWG reports them in
+   the same units. Not yet supported with "Prop": graphics Points and Radius, Attach
+   with attached edges, Forms in Desktop mode, and Grid sizes and mouse-event
+   coordinates (these stay in pixels).
 
  * Setting properties must be done using ⎕WC and ⎕WS, assignment is not supported. 
  

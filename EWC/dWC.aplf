@@ -140,8 +140,8 @@
 
  :If (type≡'form')∨modal
      :If 2=caller.⎕NC Name,'.Coord'
-     :AndIf ~(⊂⎕C caller⍎Name,'.Coord')∊'pixel' 'scaledpixel' 'prop'
-         'Coord must be Pixel, ScaledPixel or Prop'⎕SIGNAL 11
+     :AndIf ~(⊂⎕C caller⍎Name,'.Coord')∊'pixel' 'prop' 'inherit' 'scaledpixel' ⍝ ScaledPixel: accepted as Pixel, as before
+         'Coord must be Pixel or Prop'⎕SIGNAL 11
      :EndIf
      SendSettings 2⊃getConnection caller Name
  :EndIf
