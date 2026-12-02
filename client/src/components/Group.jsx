@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import {
   getFontStyles,
   setStyle,
@@ -45,8 +45,8 @@ const Group = ({ data }) => {
     document.getElementById(extractStringUntilLastPeriod(data?.ID))
   );
 
-  // Follow the current Size: it may arrive after creation (⎕NEW-style code
-  // creates the Group, then assigns Size) and may change later.
+  // From props on every render: a WS Size must take effect, and a WG Size
+  // measures the DOM
   const width = coordLen(data?.Properties, Size?.[1]);
   const height = coordLen(data?.Properties, Size?.[0]);
 

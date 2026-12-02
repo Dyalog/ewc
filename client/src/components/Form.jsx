@@ -18,14 +18,12 @@ import {
 } from "../utils";
 import SelectComponent from "./SelectComponent";
 import { useAppData, useResizeObserver, useWindowDimensions } from "../hooks";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 const Form = ({ data }) => {
   const viewport = useWindowDimensions(); // {width, height}, updates on resize
   const { findCurrentData, socket , isDesktop } = useAppData();
 //   console.log("Desktop is as",!isDesktop);
-
-  const [formStyles, setFormStyles] = useState({});
 
   const dimensions = useResizeObserver(document.getElementById(data?.ID));
 
@@ -123,54 +121,54 @@ const Form = ({ data }) => {
     (key) => updatedData[key]?.Properties?.Type === "MenuBar"
   );
 
-  useEffect(() => {
-    const hasSize = data?.Properties?.hasOwnProperty("Size");
+  const hasSize = data?.Properties?.hasOwnProperty("Size");
 
+  // Coord 'Prop': a Form's Posn/Size are percentages of the screen, which in
+  // the browser is the viewport. Work in px from here on (localStorage readers
+  // and the attach snapshots expect px); a viewport resize re-renders.
+  const prop = isPropCoord(data?.Properties);
+  const toPx = (v) => (prop && Array.isArray(v)
+    ? [v[0] * viewport.height / 100, v[1] * viewport.width / 100]
+    : v);
+  const pxSize = toPx(Size);
+  const pxPosn = toPx(Posn);
+
+  // Computed during render, not in an effect: a WG Size/Posn measures the DOM,
+  // and must never see this Form before its geometry is applied.
+  const formStyles = setStyle(
+    {
+      ...data?.Properties,
+      Coord: undefined, // already px: setStyle must not add %
+      ...(pxPosn && { Posn: pxPosn }),
+      ...(hasSize
+        ? { Size: [pxSize[0] + (hasMenuBar ? MENUBAR_HEIGHT : 0), pxSize[1]] }
+        : { Size: [window.innerHeight, window.innerWidth] }),
+    },
+    "relative",
+    Flex,
+    "Form"
+  );
+
+  useEffect(() => {
     const halfViewportWidth = window.innerWidth;
 
     const halfViewportHeight = window.innerHeight;
 
-    // Coord 'Prop': a Form's Posn/Size are percentages of the screen, which in
-    // the browser is the viewport. Work in px from here on (localStorage readers
-    // and the attach snapshots expect px), and recompute when the viewport changes.
-    const prop = isPropCoord(data?.Properties);
-    const toPx = (v) => (prop && Array.isArray(v)
-      ? [v[0] * viewport.height / 100, v[1] * viewport.width / 100]
-      : v);
-    const Size = toPx(data?.Properties?.Size);
-    const Posn = toPx(data?.Properties?.Posn);
-
     localStorage.setItem(
       "formDimension",
-      JSON.stringify(hasSize ? Size : [halfViewportHeight, halfViewportWidth])
+      JSON.stringify(hasSize ? pxSize : [halfViewportHeight, halfViewportWidth])
     );
     localStorage.setItem(
       "formPositions",
-      JSON.stringify([Posn && Posn[0], Posn && Posn[1]])
+      JSON.stringify([pxPosn && pxPosn[0], pxPosn && pxPosn[1]])
     );
 
     localStorage.setItem(
       data?.ID,
       JSON.stringify({
-        Size: hasSize ? Size : [halfViewportHeight, halfViewportWidth],
-        Posn,
+        Size: hasSize ? pxSize : [halfViewportHeight, halfViewportWidth],
+        Posn: pxPosn,
       })
-    );
-
-    setFormStyles(
-      setStyle(
-        {
-          ...data?.Properties,
-          Coord: undefined, // already px: setStyle must not add %
-          ...(Posn && { Posn }),
-          ...(hasSize
-            ? { Size: [Size[0] + (hasMenuBar ? MENUBAR_HEIGHT : 0), Size[1]] }
-            : { Size: [halfViewportHeight, halfViewportWidth] }),
-        },
-        "relative",
-        Flex,
-        "Form"
-      )
     );
   }, [data, hasMenuBar, viewport]);
 

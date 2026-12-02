@@ -13,5 +13,7 @@
  'Border'
  'EdgeStyle'
  'CSS'
+ 'Justify'
+ 'AutoConf'
  'Coord'
 )

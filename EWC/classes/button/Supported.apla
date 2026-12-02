@@ -13,5 +13,9 @@
  'CSS'
  'CssClass'
  'Active'
+ 'Default'
+ 'FontObj'
+ 'TabIndex'
+ 'AutoConf'
  'Coord'
 )

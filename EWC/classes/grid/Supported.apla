@@ -31,5 +31,7 @@
  'Event'
  'Attach'
  'AutoConf'
+ 'Border'
+ 'EdgeStyle'
  'Coord'
 )
