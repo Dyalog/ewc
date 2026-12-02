@@ -13,6 +13,7 @@
  (F,'.G')eWC'Group' 'Group'('Posn'(15 5))('Size'(40 45))
  (F,'.G.B')eWC'Button' 'In group'('Posn'(30 10))('Size'(25 80))
  (F,'.G.PX')eWC'Button' 'Pixel'('Coord' 'Pixel')('Posn'(170 8))('Size'(24 70))
+ (F,'.G.SPX')eWC'Button' 'Scaled'('Coord' 'ScaledPixel')('Posn'(170 90))('Size'(24 70)) ⍝ ScaledPixel: px too (a browser's px are already scaled)
  (F,'.SF')eWC'SubForm'('Posn'(15 55))('Size'(40 40))('BCol'(230 240 255))
  (F,'.SF.L')eWC'Label' 'Label'('Posn'(10 10))('Size'(15 80))
  (F,'.SF.E')eWC'Edit'('Text' 'Edit')('Posn'(35 10))('Size'(15 80))

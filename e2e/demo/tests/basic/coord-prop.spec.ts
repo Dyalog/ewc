@@ -149,6 +149,13 @@ test.describe('DemoCoordProp - Coord Prop', () => {
     expectBox(px, [170, 8, 24, 70], 1.5);
   });
 
+  // A browser's px are already scaled by the device pixel ratio, so EWC draws
+  // ScaledPixel exactly as Pixel; explicit ScaledPixel also stops inheriting Prop
+  test('an explicit ScaledPixel child of a Prop parent is placed in px', async () => {
+    const { px } = await measure(page, 'F1.G.SPX');
+    expectBox(px, [170, 90, 24, 70], 1.5);
+  });
+
   test('an explicit Pixel SubForm in a Prop Form is placed in px', async () => {
     const { px } = await measure(page, 'F1.INPUT');
     expectBox(px, [0, 0, 34, 460], 1);
