@@ -86,6 +86,7 @@
 
  CONNECTED←1 ⍝ /// This should go
  RECORD←0
+ UNSUPPORTEDSEEN←0 ⍝ Banner goes into UNSUPPORTEDLOG on the first gap
  USEWIN32←0
 
  :If MODE≠2 ⍝ Only going to have 1 instance of codelocation
@@ -125,6 +126,7 @@
  MENUOffset←23 0 ⍝ Space to allow for menu
  NOIDQ←0         ⍝ Allow interactive DQ by default
  WGID←0
+ PENDINGWGIDS←⍬ ⍝ WGIDs whose replies are being waited for
  WG_TIMEOUT←3 ⍝ Seconds to wait for response
  SESSIONS←⍬ ⍬ ⍝ (IDs, Connections, SessionData)
  QUEUEIDS←QUEUEDATA←⍬

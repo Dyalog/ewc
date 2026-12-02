@@ -36,12 +36,13 @@ jobs:
 
       - name: Regenerate docs (Dyalog, one-shot)
         run: |
-          # Pinned to Dyalog 20.0.53963, as in tests.yml: 21.0's Link fails here.
+          # Dyalog 21.0's Link fails on files not owned by the image's dyalog user (uid 1000)
+          sudo chown -R 1000 ewc/EWC
           docker run --rm \
             -v "${{ github.workspace }}/ewc:/work/ewc" \
             -v "${{ github.workspace }}/documentation:/work/documentation:ro" \
             --entrypoint /work/ewc/ci/regen-docs.sh \
-            dyalog/dyalog@sha256:d8338bc63d940323f324fe5a097b32431487ddbb885317c7e9d35ca0aafb323e
+            dyalog/dyalog:latest
           # Container writes as root; hand the files back to the runner user
           sudo chown -R "$(id -u):$(id -g)" ewc
 
