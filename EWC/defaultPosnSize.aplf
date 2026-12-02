@@ -5,11 +5,12 @@ defaultPosnSize ns
     ns.Coord←'Pixel' ⍝ /// This is wrong, of course
 :EndIf
 
-'Coord must be ''Pixel'' or ''ScaledPixel'' in Desktop mode (''Prop'' is Browser-only for now)' ⎕SIGNAL ((⊂⎕C ⍕ns.Coord)∊'pixel' 'scaledpixel')↓11
+'Coord must be ''Pixel'', ''ScaledPixel'' or ''Prop''' ⎕SIGNAL ((⊂⎕C ⍕ns.Coord)∊'pixel' 'scaledpixel' 'prop')↓11
+⍝ As ⎕WC: Size defaults to half the screen, and Posn centres the Form
 :If 0=⎕NC 'ns.Size'
-    ns.Size←⌊devCaps.ScreenSize÷2
+    ns.Size←(1+isPropForm ns)⊃(⌊screenSize÷2)(50 50)
 :EndIf
 
 :If 0=⎕NC 'ns.Posn'
-    ns.Posn←⌊(devCaps.ScreenSize-ns.Size)÷2
+    ns.Posn←(1+isPropForm ns)⊃(⌊(screenSize-ns.Size)÷2)((100-ns.Size)÷2)
 :EndIf

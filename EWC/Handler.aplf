@@ -94,7 +94,9 @@
                          CALLER←code
                          old←⍎form,'.(Posn,Size)'
                          new←hr.Posn,hr.Size-HRBorder
-                         :If old≢new
+                         :If isPropForm⍎form ⍝ % of the screen, which is now known: put the window right
+                             hr.(Posn Size)←(DPR×screenPx 2↑old)(DPR×HRBorder+screenPx 2↓old)
+                         :ElseIf old≢new
                              ∆NQ form 'Configure',new
                          :Else
                              'W' Log '*** Ignoring unchanged DeviceCapabilities'

@@ -1,0 +1,3 @@
+ r←isPropForm ns
+⍝ Is this Form Coord 'Prop' - its Posn and Size are % of the screen
+ r←'prop'≡⎕C⍕ns.Coord

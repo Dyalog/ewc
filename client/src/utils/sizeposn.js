@@ -16,20 +16,24 @@ import { isPropCoord, toPct as pct } from './coord';
 // for a top-level Form, of the screen (the viewport in a browser).
 const isProp = (coord) => isPropCoord({ Coord: coord });
 
-function propBox(id) {
+// desktop: in Desktop mode a top-level Form is its own HTMLRenderer window, so
+// it is measured as that window against the real screen
+function propBox(id, desktop) {
   const pid = parentId(id);
+  if (pid === null && desktop) return [window.screen.height, window.screen.width];
   if (pid === null) return [window.innerHeight, window.innerWidth];
   const pel = document.getElementById(pid);
   return pel ? [pel.clientHeight, pel.clientWidth] : null;
 }
 
-function posn(id, coord) {
+function posn(id, coord, desktop = false) {
   const bb = boundingBox(id);
   if (bb === null) return null;
   const pid = parentId(id);
   if (isProp(coord)) {
-    const box = propBox(id);
+    const box = propBox(id, desktop);
     if (box === null) return null;
+    if (pid === null && desktop) return [pct(window.screenY, box[0]), pct(window.screenX, box[1])];
     let [y, x] = [bb.y, bb.x];
     if (pid !== null) { // relative to the parent's padding edge, as CSS % positions are
       const pel = document.getElementById(pid);
@@ -45,12 +49,12 @@ function posn(id, coord) {
 }
 
 // As per boundingBox, but excludes the border
-function size(id, coord) {
+function size(id, coord, desktop = false) {
   const el =
     document.getElementById(id + ".$CONTAINER") || document.getElementById(id);
   if (el === null) return null;
   if (isProp(coord)) {
-    const box = propBox(id);
+    const box = propBox(id, desktop);
     if (box === null) return null;
     // A Form's Size is its client area; anything else is its total size
     const [h, w] = parentId(id) === null

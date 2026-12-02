@@ -773,13 +773,14 @@ const App = () => {
                 coord = JSON.parse(getObjectById(dataRef.current, serverEvent?.ID))?.Properties?.Coord;
               } catch { coord = undefined; }
               const units = (v) => (isPropCoord({ Coord: coord }) ? v : v.map(Math.round));
+              const desktop = dataRef?.current?.Mode?.Properties?.Desktop === 1; // a Form is its own window
               // Default to measured size, not last sent/received
               if (serverEvent.Properties.includes('Posn')) {
-                const measured = posn(serverEvent.ID, coord);
+                const measured = posn(serverEvent.ID, coord, desktop);
                 resp.WG.Properties['Posn'] = measured ? units(measured) : resp.WG.Properties['Posn'];
               }
               if (serverEvent.Properties.includes('Size')) {
-                const measured = size(serverEvent.ID, coord);
+                const measured = size(serverEvent.ID, coord, desktop);
                 resp.WG.Properties['Size'] = measured ? units(measured) : resp.WG.Properties['Size'];
               }
               return JSON.stringify(resp);

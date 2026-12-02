@@ -1,0 +1,3 @@
+ r←screenPct px
+⍝ px → % of the screen, to 4dp: a Coord 'Prop' Form's Posn or Size
+ r←1E¯4×⌊0.5+1E6×px÷screenSize
