@@ -1,3 +1,0 @@
- r←screenPx pct
-⍝ Coord 'Prop' Form geometry (Posn or Size): % of the screen → px
- r←pct×screenSize÷100

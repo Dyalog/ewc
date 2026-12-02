@@ -1,15 +1,11 @@
-err←MakeHR (home name modal);ns;count;maxtries;ok;cb;dpr;conn;z;v;url;posn;size;coord
+err←MakeHR (home name modal);ns;count;maxtries;ok;cb;dpr;conn;z;v;url
 ns←home⍎name
 home.⎕EX '_EWC.conn'
 cb←(⍕⎕THIS),'.HRCallbacks'
 dpr←DPR
 defaultPosnSize ns
 url←('localhost:',⍕PORT)
-(posn size coord)←ns.(Posn Size Coord)
-:If isPropForm ns ⍝ % of the screen: the window itself works in px
-    (posn size coord)←(screenPx posn)(screenPx size)'Pixel'
-:EndIf
-'HR' ns.⎕WC 'HTMLRenderer' ('Caption' ns.Caption) ('URL' url) ('Size' (dpr×size+HRBorder))('Coord' coord)('Posn' (dpr×posn))('Event' ('Close' 'Configure') cb)('Visible' (~modal))('SysMenu' (VGET 'ns.SysMenu' 0))
+'HR' ns.⎕WC 'HTMLRenderer' ('Caption' ns.Caption) ('URL' url) ('Size' (dpr×ns.Size+HRBorder))('Coord' ns.Coord)('Posn' (dpr×ns.Posn))('Event' ('Close' 'Configure') cb)('Visible' (~modal))('SysMenu' (VGET 'ns.SysMenu' 0))
 'D' Log 'Created HTMLRenderer ',(⍕ns),'.HR'
 
 :If SHOWDEVTOOLS

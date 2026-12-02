@@ -67,10 +67,6 @@
          t←objref.HR.(Posn Size)←0 HRBorder+posn size
          'N' Log '    Configure HTMLRenderer → ',⍕t
          ⍝ Sync the two definitions of Posn and Size
-         :If isPropForm objref ⍝ The window reports px; the Form is % of the screen
-             (posn size)←screenPct¨posn size
-             Event[5 6]←size
-         :EndIf
          objref.(Posn Size)←posn size
          Event[1]←1↑caller removeCaller ⊃Event
          Event[3 4]←menu ⍝ Posn adds Offset for Menu

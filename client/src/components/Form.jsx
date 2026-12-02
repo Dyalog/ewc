@@ -137,13 +137,8 @@ const Form = ({ data }) => {
     const toPx = (v) => (prop && Array.isArray(v)
       ? [v[0] * viewport.height / 100, v[1] * viewport.width / 100]
       : v);
-    // In Desktop mode the HTMLRenderer window is the Form (sized from the screen
-    // on the server), so a 'Prop' Form simply fills it.
-    const fill = prop && isDesktop && data?.Properties?.Size
-      ? [viewport.height - (hasMenuBar ? MENUBAR_HEIGHT : 0), viewport.width]
-      : null;
-    const Size = fill || toPx(data?.Properties?.Size);
-    const Posn = fill ? [0, 0] : toPx(data?.Properties?.Posn);
+    const Size = toPx(data?.Properties?.Size);
+    const Posn = toPx(data?.Properties?.Posn);
 
     localStorage.setItem(
       "formDimension",
@@ -177,7 +172,7 @@ const Form = ({ data }) => {
         "Form"
       )
     );
-  }, [data, hasMenuBar, viewport, isDesktop]);
+  }, [data, hasMenuBar, viewport]);
 
   useEffect(() => {
     sendConfigureEvent();
