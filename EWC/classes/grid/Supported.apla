@@ -33,4 +33,5 @@
  'AutoConf'
  'Border'
  'EdgeStyle'
+ 'Coord'
 )

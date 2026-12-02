@@ -12,4 +12,5 @@
  'FontObj'
  'Style'
  'TabIndex'
+ 'Coord'
 )

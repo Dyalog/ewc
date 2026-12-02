@@ -17,4 +17,5 @@
  'FontObj'
  'TabIndex'
  'AutoConf'
+ 'Coord'
 )
