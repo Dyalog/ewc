@@ -95,18 +95,12 @@ jobs:
           git tag -a "$version" -m "Release $version"
           git push origin "$version"
 
-          # A runnable tree: the APL server plus the client we just built.
-          # GitHub's auto-generated "Source code" archive is a git archive and
-          # therefore has no client/dist, so this named asset is the only
-          # download that actually runs. Sources and tooling are excluded.
-          # client/LICENSES.md is deliberately kept: it is the third-party
-          # notice MIT and the font licences require to travel with the build.
-          zip -r "/tmp/ewc-${version}.zip" . \
-            -x '.git/*' '.github/*' \
-               'node_modules/*' 'client/node_modules/*' '.yarn/*' \
-               'client/src/*' 'client/public/*' \
-               'e2e/*' 'tests/*' \
-               '*.DS_Store'
+          # Only runtime files: server, built client, its licence notice, demo.
+          # An include list, so new tooling/test files never leak into the zip.
+          zip -r "/tmp/ewc-${version}.zip" \
+            EWC client/dist client/LICENSES.md test-apps/demo \
+            LICENSE README.md RELEASES.md docs/img/ewc_cover.png \
+            -x '*.DS_Store'
 
           gh release create "$version" \
             --title "$version" \
