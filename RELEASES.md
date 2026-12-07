@@ -16,6 +16,8 @@
   (`1 ⎕NQ 'B' 'select'` runs a callback registered as `30` or `'onSelect'`), passes the event in
   its documented spelling, passes a ref for an onEvent registration, and rejects `'onSelect'` as
   an event name with a `DOMAIN ERROR`, as `⎕NQ` does.
+- `⎕WG 'Event'` returns each registration flat, as `⎕WC` does: `('Select' 'X' 'D')`, not
+  `('Select' ('X' 'D'))`.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 

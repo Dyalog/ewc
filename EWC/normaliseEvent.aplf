@@ -1,5 +1,5 @@
  r←normaliseEvent event;events;names;nums;rest;fn
-⍝ An Event property value as a vector of (event action) pairs, action fn or (fn arg), parsed as ⎕WC 20.0 does.
+⍝ An Event property value as ⎕WC 20.0 parses and stores it: a vector of (event action [arg]), one per event.
 ⍝ A spec starts with a name, numbers or names; a list of specs starts with a spec. Simple vectors such as
 ⍝ 30 'X' or 'X' 'D' make depth unreliable: 'Select' 'X' 'D' is callback ,'X' with arg 'D', not 'XD'.
  r←0⍴⊂'' ''
@@ -13,7 +13,7 @@
      fn←⊃rest
      fn←,⍣(isChar fn)⊢fn                       ⍝ ⎕WG reports a callback 'X' as ,'X'
      events←canonicalEvent¨{names ⍵:⊂⍵ ⋄ nums ⍵:,⍵ ⋄ ⍵}events
-     r←↓(⍪events),⊂{1=≢rest:⍵ ⋄ ⍵(2⊃rest)}fn
+     r←{(⊂⍵),(⊂fn),1↓rest}¨,events ⍝ ,: ⊂'Select' is a scalar
  :Else
      r←⊃,/normaliseEvent¨event
  :EndIf

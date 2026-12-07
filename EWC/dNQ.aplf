@@ -56,7 +56,7 @@
  :If (≢event)≥i←names⍳⊂eventKey given ⍝ Object has an event handler defined
      fn←ok←1 ⍝ Action not prohibited
      :If (Mode=1)∨m←(Mode≠2)∧(≢event)≥j←⌊/names⍳(⊂'Close')∩⊂eventKey given ⍝ HTMLrenderer related events
-         fn←⊃e←,⊆(((1+m)⊃i j),2)⊃event
+         fn←⊃e←1↓((1+m)⊃i j)⊃event
          :If isChar fn
          :AndIf 3=caller.⎕NC fn
              :Trap 85

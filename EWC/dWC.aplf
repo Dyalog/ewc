@@ -86,9 +86,6 @@
          :AndIf ⎕NEXISTS folder←⊃⎕NPARTS⊃1↓,RESOURCES
              (i⊃values)←folder,1↓i⊃values  ⍝ Adjust BitMap image file names
          :EndIf
-         :If (≢pn)≥i←pn⍳⊂'Event'
-             (i⊃values)←{⍵[1],⊃⍵[2]}¨i⊃values
-         :EndIf
          R←Name caller.⎕WC↓pn,⍪values
          :If 'imagelist'≡type
          :AndIf 2=⎕NC'WC.WC.Properties.Files' ⍝ Simulate the "Files" property in Win32

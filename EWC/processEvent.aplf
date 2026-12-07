@@ -77,7 +77,7 @@
  :EndIf
 
  →(ix≤≢event)↓NOEVENT
- fn←⊃info←,⊆2⊃ix⊃event
+ fn←⊃info←1↓ix⊃event ⍝ action [arg]
  'P' Log 'Action = ',(⍕fn),' for ',(⎕JSON ns.Event),' at ',⎕SI,¨'[',¨(⍕¨⎕LC),¨']'
  →((fn≡¯1)∨end←fn≡1)⍴END ⍝ No code to execute
 
