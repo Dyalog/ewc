@@ -184,7 +184,6 @@ const Chart = ({ data }) => {
         // Changing type on a live ApexCharts instance crashes inside its
         // update path; keying by type remounts instead.
         key={ChartType || 'line'}
-        ref={chartRef}
         options={options}
         width={Size && Size[1]}
         height={Size && Size[0]}

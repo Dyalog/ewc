@@ -21,14 +21,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout ewc
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: ewc
           token: ${{ secrets.GITHUB_TOKEN }}
 
       # Sibling checkout so EWC.Doc.Make can validate doc links against it
       - name: Checkout documentation
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Dyalog/documentation
           path: documentation
@@ -36,6 +36,8 @@ jobs:
 
       - name: Regenerate docs (Dyalog, one-shot)
         run: |
+          # Dyalog 21.0's Link fails on files not owned by the image's dyalog user (uid 1000)
+          sudo chown -R 1000 ewc/EWC
           docker run --rm \
             -v "${{ github.workspace }}/ewc:/work/ewc" \
             -v "${{ github.workspace }}/documentation:/work/documentation:ro" \
