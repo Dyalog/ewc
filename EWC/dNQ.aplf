@@ -30,6 +30,11 @@
  'N' Log 'Mode ',(⍕Mode),', ',(,⍕Event),' ',showCallStack
  (type class objref)←getObj nsname
  ('Not a EWC object: ',(⍕caller),'.',nsname)⎕SIGNAL(0=≢type)/11
+ :If (isChar given)∧~(⊂given)∊EVENTNAMES,supportedMethods ⍝ As ⎕NQ, for a ⎕WC class: an event or a method
+ :AndIf ~(⊂⎕C given)∊{0::⍬ ⋄ class.methodlist}⍬
+ :AndIf (⊂'EventList')∊{0::⍬ ⋄ class.PropList}⍬
+     ⎕SIGNAL⊂('EN' 11)('Message' 'The event contains an invalid object or event name')
+ :EndIf
  'Only Modes 0 1 or 2 are supported' ⎕SIGNAL (Mode∊0 1 2)↓11
 
  :If ⎕NULL≡class ⍝ A placeholder ∆WC left behind for an unsupported class

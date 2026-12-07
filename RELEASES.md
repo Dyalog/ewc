@@ -33,6 +33,8 @@
 - `⎕WS` returns the values the properties had before, as a shy result, as `⎕WS` does.
 - `1 ⎕NQ` returns the event message, as `⎕NQ` does: with a ref for an onEvent registration,
   whether or not there is a callback, or the array a callback returns in its place.
+- `⎕NQ` with a name that is neither an event nor a method of the object, such as
+  `1 ⎕NQ 'B' 'Selct'`, is a `DOMAIN ERROR`, as in `⎕NQ`.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 
