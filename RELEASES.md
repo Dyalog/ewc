@@ -18,6 +18,8 @@
   an event name with a `DOMAIN ERROR`, as `⎕NQ` does.
 - `⎕WG 'Event'` returns each registration flat, as `⎕WC` does: `('Select' 'X' 'D')`, not
   `('Select' ('X' 'D'))`.
+- Registering an event again replaces the earlier registration however either was spelled, in
+  `⎕WC` and in additive `⎕WS`: `30`, `'Select'` and `'onSelect'` are the same event.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 

@@ -1,3 +1,2 @@
-Event←updateEvent (old names values);m
-m←~(⊃¨old)∊names,2↓¨names
-Event←(m/old),names{(⊂⍺),⊆⍵}¨values ⍝ (event action [arg]), as ⎕WC stores them
+Event←updateEvent (old names values)
+Event←old mergeEvents names{(⊂⍺),⊆⍵}¨values ⍝ (event action [arg]), as ⎕WC stores them

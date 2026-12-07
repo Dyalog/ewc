@@ -84,8 +84,7 @@
  :If 0≠i←(1+≢names)-(⌽names)⍳⊂'Event'      ⍝ Last Event
  :AndIf 0 0≢i⊃values                       ⍝ Reset
  :AndIf 0≢⍴e←caller⍎nsname,'.Event'          ⍝ Event property is "additive"
-     e←((e≢0 0)/e),i⊃values
-     (i⊃values)←e[{⊢/⍵}⌸⊃¨e] ⍝ Pick last occurrence of each event
+     (i⊃values)←e mergeEvents i⊃values ⍝ The same event replaces, whatever its spelling
  :EndIf
 
  WS←makeWSns Name names values
