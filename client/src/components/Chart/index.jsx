@@ -55,8 +55,8 @@ const Chart = ({ data }) => {
             sendEvent('click', chartConfig),
         }),
         ...(Event?.some((item) => item[0] === 'legendclick') && {
-          legendClick: (_chartContext, _seriesIndex, chartConfig) =>
-            sendEvent('legendclick', chartConfig),
+          legendClick: (_chartContext, seriesIndex, w) =>
+            sendEvent('legendclick', { seriesIndex, config: w?.config }),
         }),
       },
     },

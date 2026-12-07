@@ -16,7 +16,8 @@
 - `ApexChart`: `⎕WG 'SVG'` returns the chart as currently rendered. It was
   empty with apexcharts 5.
 - `ApexChart`: click events report `dataPointIndex` and `seriesIndex` as numbers
-  (`¯1` for no data point), not sometimes as strings.
+  (`¯1` for no data point), not sometimes as strings. `legendclick` reports the
+  clicked series' `seriesIndex`; it was always missing.
 - `ApexChart`: changing `ChartType` on a live chart no longer crashes it, and
   an application's own `Options.chart` settings are kept alongside its events.
 
