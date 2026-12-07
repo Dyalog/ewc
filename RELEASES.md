@@ -29,6 +29,7 @@
 - Clicking a `Button` or `TabButton`, scrolling a `Scroll` and ending a split report `Select`,
   `Scroll` and `EndSplit`. They reported whichever event was registered first, so a `Button`
   with `MouseUp` registered before `Select` reported every click as `MouseUp`.
+- `⎕WG 'Event'` lists registrations in event-number order, as `⎕WC` does.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 

@@ -1,6 +1,8 @@
- r←old mergeEvents new
-⍝ Event registrations as ⎕WC keeps them: a new one replaces an old one for the same event (30, 'Select' and 'onSelect' are one).
+ r←old mergeEvents new;k;m
+⍝ Event registrations as ⎕WC keeps them: a new one replaces an old one for the same event (30, 'Select' and 'onSelect' are one),
+⍝ in event-number order; user-defined events are numbers, and names ⎕WC lacks go last.
 ⍝ Both are vectors of (event action [arg]); old may be ⎕WG's 0 0 for none.
-⍝ ⎕WC also sorts them by event number; EWC does not yet, as client components send their first registered event.
  r←((~old≡0 0)/old),new
- r←(⌽{(⍳≢⍵)=⍵⍳⍵}⌽eventKey¨⊃¨r)/r ⍝ Last of each event
+ k←eventKey¨⊃¨r
+ m←⌽{(⍳≢⍵)=⍵⍳⍵}⌽k ⍝ Last of each event
+ r←(m/r)[⍋{isChar ⍵:(EVENTNUMS,⌊/⍬)[EVENTNAMES⍳⊂⍵] ⋄ ⍵}¨m/k]
