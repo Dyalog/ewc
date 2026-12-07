@@ -37,6 +37,8 @@
   `1 ⎕NQ 'B' 'Selct'`, is a `DOMAIN ERROR`, as in `⎕NQ`.
 - An empty callback name, `('Event' 'Select' '')`, is a `DOMAIN ERROR` on a `⎕WC` class, as in
   `⎕WC`.
+- A mouse event goes only to the object under the pointer, as in `⎕WC`: clicking a `Button` no
+  longer also raises `MouseDown` and `MouseUp` on the `Form` it is in.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 

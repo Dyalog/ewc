@@ -35,7 +35,17 @@ export const handleContextMenu = (e, Event) => {
   if (claimed) e.preventDefault();
 };
 
+// A mouse event belongs to the innermost object under the pointer, as in ⎕WC: React bubbles it
+// to every enclosing object, so the first handler to see it claims it and the others ignore it.
+const claimedByChild = (e, ID) => {
+  const ev = e.nativeEvent || e;
+  if (ev.ewcTarget !== undefined && ev.ewcTarget !== ID) return true;
+  ev.ewcTarget = ID;
+  return false;
+};
+
 export const handleMouseDown = (e, socket, Event, ID) => {
+  if (claimedByChild(e, ID)) return;
   const shiftState = (e.shiftKey ? 1 : 0) + (e.ctrlKey ? 2 : 0); // Shift + Ctrl state
   const rect = e.currentTarget.getBoundingClientRect();
   const x = Math.round(e.clientX - rect.left);
@@ -57,6 +67,7 @@ export const handleMouseDown = (e, socket, Event, ID) => {
 };
 
 export const handleMouseUp = (e, socket, Event, ID) => {
+  if (claimedByChild(e, ID)) return;
   const shiftState = (e.shiftKey ? 1 : 0) + (e.ctrlKey ? 2 : 0);
   const rect = e.currentTarget.getBoundingClientRect();
   const x = Math.round(e.clientX - rect.left);
@@ -78,6 +89,7 @@ export const handleMouseUp = (e, socket, Event, ID) => {
 };
 
 export const handleMouseDoubleClick = (e, socket, Event, ID) => {
+  if (claimedByChild(e, ID)) return;
   const shiftState = (e.shiftKey ? 1 : 0) + (e.ctrlKey ? 2 : 0);
   const rect = e.currentTarget.getBoundingClientRect();
   const x = Math.round(e.clientX - rect.left);
@@ -133,6 +145,7 @@ export const handleMouseLeave = (e, socket, Event, ID) => {
 };
 
 export const handleMouseMove = (e, socket, Event, ID) => {
+  if (claimedByChild(e, ID)) return;
   const shiftState = (e.shiftKey ? 1 : 0) + (e.ctrlKey ? 2 : 0);
   const rect = e.currentTarget.getBoundingClientRect();
   const x = Math.round(e.clientX - rect.left);
@@ -156,6 +169,7 @@ export const handleMouseMove = (e, socket, Event, ID) => {
 };
 
 export const handleMouseWheel = (e, socket, Event, ID) => {
+  if (claimedByChild(e, ID)) return;
   const shiftState = (e.shiftKey ? 1 : 0) + (e.ctrlKey ? 2 : 0);
   const rect = e.currentTarget.getBoundingClientRect();
   const x = Math.round(e.clientX - rect.left);
