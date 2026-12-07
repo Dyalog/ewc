@@ -31,6 +31,8 @@
   with `MouseUp` registered before `Select` reported every click as `MouseUp`.
 - `⎕WG 'Event'` lists registrations in event-number order, as `⎕WC` does.
 - `⎕WS` returns the values the properties had before, as a shy result, as `⎕WS` does.
+- `1 ⎕NQ` returns the event message, as `⎕NQ` does: with a ref for an onEvent registration,
+  whether or not there is a callback, or the array a callback returns in its place.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 

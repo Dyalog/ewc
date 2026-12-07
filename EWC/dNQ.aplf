@@ -53,7 +53,10 @@
  event←objref.Event
  names←{0::⍬ ⋄ eventKey¨⊃¨⍵}event ⍝ However it was registered: 30, 'Select' or 'onSelect'
 
- :If (≢event)≥i←names⍳⊂eventKey given ⍝ Object has an event handler defined
+ i←names⍳⊂eventKey given
+ obj←{'on'≡2↑⍵:objref ⋄ ⊃caller removeCaller ⊃Event}⍕(i≤≢event)/⊃i⊃event,0 ⍝ ⎕WC passes a ref for onSelect
+ :If Mode=1 ⋄ R←obj(given),2↓Event ⋄ :EndIf ⍝ As 1 ⎕NQ: the event message, handler or not
+ :If (≢event)≥i ⍝ Object has an event handler defined
      fn←ok←1 ⍝ Action not prohibited
      :If (Mode=1)∨m←(Mode≠2)∧(≢event)≥j←⌊/names⍳(⊂'Close')∩⊂eventKey given ⍝ HTMLrenderer related events
          fn←⊃e←1↓((1+m)⊃i j)⊃event
@@ -62,8 +65,8 @@
              :Trap 85
                  f←(⍕caller),'.',fn
                  'N' Log 'Invoking ',f
-                 obj←{'on'≡2↑⍵:objref ⋄ ⊃caller removeCaller ⊃Event}⍕(((1+m)⊃i j),1)⊃event ⍝ ⎕WC passes a ref for onSelect
                  ok←0(85⌶)((2=≢e)/'(2⊃e)'),f,' obj(given),2↓Event'
+                 :If (Mode=1)∧~(⊂ok)∊⍬ 1(,1)0(,0) ⋄ R←ok ⋄ :EndIf ⍝ A callback may return a modified event
              :EndTrap
          :EndIf
      :EndIf
