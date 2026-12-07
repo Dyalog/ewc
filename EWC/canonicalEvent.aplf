@@ -1,0 +1,9 @@
+ r←canonicalEvent event;i;on
+⍝ An event name as ⎕WC stores it, in its documented spelling: 'select' → 'Select', 'onselect' → 'onSelect'.
+⍝ Numbers and unknown names are unchanged.
+ r←event
+ →(~isChar event)⍴0
+ on←(2<≢event)∧'on'≡⎕C 2↑event
+ :If (≢eventNames)≥i←eventNames⍳⊂⎕C(2×on)↓,event
+     r←(on/'on'),i⊃EVENTNAMES
+ :EndIf

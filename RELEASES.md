@@ -4,6 +4,11 @@
 
 ### Improved
 
+- The `Event` property is parsed as `⎕WC` parses it. `('Event' 'Select' 'X' 'D')` is
+  callback `X` with left argument `'D'`, not a callback named `XD`; `('Event' (30 'X')(2 'X'))`
+  no longer fails; event names are kept in their documented spelling (`'select'` becomes
+  `'Select'`); a one-letter callback name is kept as a vector; more than three items is a
+  `LENGTH ERROR`.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 
