@@ -1,2 +1,3 @@
 Event←updateEvent (old names values)
-Event←old mergeEvents names{(⊂⍺),⊆⍵}¨values ⍝ (event action [arg]), as ⎕WC stores them
+⍝ Event after obj.onSelect←'CB': names are the onEvent names assigned, values what was assigned to each
+Event←old mergeEvents⊃,/normaliseEvent¨names{(⊂⍺),{isChar ⍵:⊂⍵ ⋄ ⍵}⍵}¨values ⍝ 'CB' or 'C' is a callback; 'X' 42 is callback X with arg 42

@@ -1,6 +1,5 @@
  r←{l}iEvaluate args;z;m;v;a;i;n;o;this;exec;dot;d;e;f;caller;name;p;wgid;msg;conn;t;id;⎕TRAP;set;index;indexed;data;ixexpr;sub
-⍝ Missing support for onEvent←
-⍝         and Method invocation
+⍝ Missing support for Method invocation
 
  ⍝ ⎕TRAP←0 'S'
  exec←{0=≢⍺:⍎⍵
@@ -95,8 +94,8 @@
          e←(⍕o),dot,(m/'('),a,ixexpr,(m/')'),'←data'   ⍝ Set the variables
          ⍎e
          :If ∨/m←(2↑¨n)∊⊂'on'
-         :AndIf ∨/m←((2×m)↓¨n)∊EventList     ⍝ onEvent...
-             Event←EWC.updateEvent (t←Event) (m/n) (,⊂m/⊆d)
+         :AndIf ∨/m←m∧{((⊂⍵)∊EventList)∨(0<≢⍵)∧∧/⍵∊⎕D}¨2↓¨n ⍝ onSelect or on30; case-sensitive, as ⎕WC: onselect is a variable
+             Event←EWC.updateEvent (t←Event) (m/n) (m/{1=≢n:,⊂⍵ ⋄ ⍵}data)
              n,←(t≢Event)/⊂'Event'           ⍝ Add Event to list
          :EndIf
      :Else

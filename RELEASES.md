@@ -23,6 +23,9 @@
 - Registering an event name `⎕WC` does not know, such as `('Event' 'Selct' 'CB')`, is a
   `DOMAIN ERROR`, as in `⎕WC`. Numbers are still accepted as user-defined events, and classes
   `⎕WC` does not have (such as `ApexChart`) keep their own event names.
+- An event can be registered by assignment, `F.B.onSelect←'CB'`, the onEvent syntax `⎕WC`
+  documents: `'X' 42` is callback `X` with argument `42`, `on30` is `onSelect`, and as in `⎕WC`
+  the name is case-sensitive (`F.B.onselect←'CB'` just makes a variable). It used to do nothing.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 
