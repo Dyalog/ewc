@@ -11,6 +11,15 @@
   - `EWC.UNSUPPORTEDLOG` (default `ewc-unsupported.log`) collects those reports and
   nothing else, so it can be sent to Dyalog as it stands after exercising an application.
 
+### Improved
+
+- `ApexChart`: `⎕WG 'SVG'` returns the chart as currently rendered. It was
+  empty with apexcharts 5.
+- `ApexChart`: click events report `dataPointIndex` and `seriesIndex` as numbers
+  (`¯1` for no data point), not sometimes as strings.
+- `ApexChart`: changing `ChartType` on a live chart no longer crashes it, and
+  an application's own `Options.chart` settings are kept alongside its events.
+
 ### Documentation
 
 - The User Guide gains an "Extending EWC" section: an introduction to plugins,
