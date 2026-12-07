@@ -1,5 +1,12 @@
 # Releases
 
+## [Unreleased]
+
+### Improved
+
+- Handling an event no longer appends its name to the class's `SupportedEvents.apla`
+  through Link, which wrote whatever spelling the application registered into the source.
+
 ## [v0.6.1] - 2026-09-22
 
 ### Caution
