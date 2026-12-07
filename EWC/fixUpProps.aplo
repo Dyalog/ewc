@@ -11,6 +11,9 @@
      :Select ⊃n
      :Case 'Event'
          values[ix]←normaliseEvents values[ix]
+         :If (⊂'EventList')∊{0::⍬ ⋄ (classes⍎⍵).PropList}type ⍝ A ⎕WC class: names must be events, as ⎕WC requires
+             ⎕SIGNAL 11/⍨∨/{(isChar ⍵)∧~(⊂⍵)∊EVENTNAMES}∘eventKey∘⊃¨⊃,/values[ix]
+         :EndIf
      :Case 'Input'
          n←≢c←(⍕caller),'.'
          (ix⊃values)←{(n×(n↑¨⍵)∊⊂c)↓¨⍵},⊆ix⊃values

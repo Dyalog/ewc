@@ -20,6 +20,9 @@
   `('Select' ('X' 'D'))`.
 - Registering an event again replaces the earlier registration however either was spelled, in
   `⎕WC` and in additive `⎕WS`: `30`, `'Select'` and `'onSelect'` are the same event.
+- Registering an event name `⎕WC` does not know, such as `('Event' 'Selct' 'CB')`, is a
+  `DOMAIN ERROR`, as in `⎕WC`. Numbers are still accepted as user-defined events, and classes
+  `⎕WC` does not have (such as `ApexChart`) keep their own event names.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 
