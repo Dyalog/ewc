@@ -1,0 +1,8 @@
+ r←eventKey event
+⍝ What identifies an event, however it was registered: 30, 'Select', 'onSelect' and 'on30' are all 'Select'; 'on1001' is 1001
+ r←eventNameOf event
+ →(~isChar r)⍴0
+ r←(2×'on'≡2↑r)↓r
+ :If (0<≢r)∧∧/r∊⎕D
+     r←eventNameOf⍎r
+ :EndIf

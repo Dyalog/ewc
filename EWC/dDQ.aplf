@@ -70,7 +70,7 @@
      z←⊢/R
      :If 9=⎕NC'z.Event'
          R←z.Event.((ID EventName),{6::⍵ ⋄ Info}⍬) ⍝ /// Need a proper queue
-         R[2]←⊂({9=⍵.⎕NC'_EWC_GUI_NS':⍵._EWC_GUI_NS ⋄ ⍵}caller)eventAsRegistered R[1 2]
+         R[1 2]←({9=⍵.⎕NC'_EWC_GUI_NS':⍵._EWC_GUI_NS ⋄ ⍵}caller)eventAsRegistered R[1 2] ⍝ ⎕WC gives a ref for onSelect
      :Else
          ∘∘∘
      :EndIf ⍝ Else return R as is

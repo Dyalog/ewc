@@ -1,4 +1,4 @@
- {result}←processEvent ns;msgevent;Info;ID;Event;event;events;fns;info;fn;z;async;code;res;gui;shift;k;i;m;t;⎕TRAP;end;R;formClose;nc;id
+ {result}←processEvent ns;msg;Info;ID;Event;event;info;fn;z;async;code;res;gui;shift;k;i;ix;⎕TRAP;end;R;formClose;nc;id
 
  :If 2=ns.⎕NC'CodeLocation'
      code←⍎ns.CodeLocation
@@ -69,17 +69,15 @@
      →END
  :EndTrap
 
- (events fns)←↓⍉↑event
- events←eventNameOf¨events ⍝ Registered by number or by name
+ ix←(eventKey¨⊃¨event)⍳⊂eventKey Event ⍝ However it was registered: 30, 'Select' or 'onSelect'
  formClose←('Form'≡gui⍎ID,'.Type')∧'Close'≡Event
- :If ~formClose∨∨/m←(⎕C¨t←(⊂Event),⊂'on',Event)∊⎕C¨events  ⍝ ⎕WC event names are case-insensitive
+ :If ~formClose∨ix≤≢event
     'E'Log'*** No callback defined for event ',Event,' on object ',ID
      →END
  :EndIf
 
- →(∨/m)↓NOEVENT
- Event←⊃m/t ⍝ Event or onEvent
- fn←⊃info←,⊆((⎕C¨events)⍳⊂⎕C Event)⊃fns  ⍝ case-insensitive index of the registered event
+ →(ix≤≢event)↓NOEVENT
+ fn←⊃info←,⊆2⊃ix⊃event
  'P' Log 'Action = ',(⍕fn),' for ',(⎕JSON ns.Event),' at ',⎕SI,¨'[',¨(⍕¨⎕LC),¨']'
  →((fn≡¯1)∨end←fn≡1)⍴END ⍝ No code to execute
 
@@ -89,12 +87,12 @@
      ∘∘∘
  :EndIf
 
- msgevent←gui eventAsRegistered ID Event
+ msg←(gui eventAsRegistered ID Event),Info ⍝ ⎕WC passes a ref for onSelect
 
- res←execUserCode info code ((ID msgevent),Info)
+ res←execUserCode info code msg
 
- :If 7=i←⍬ 1 (,1) ((ID msgevent),Info) 0 (,0) ⍳ ⊂res
- :AndIf res≢ID msgevent,Info
+ :If 7=i←⍬ 1 (,1) msg 0 (,0) ⍳ ⊂res
+ :AndIf res≢msg
      'D'Log'Callback function ',fn,' returned modified event: ',⍕res
  :EndIf
 

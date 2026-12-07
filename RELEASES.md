@@ -9,6 +9,9 @@
   no longer fails; event names are kept in their documented spelling (`'select'` becomes
   `'Select'`); a one-letter callback name is kept as a vector; more than three items is a
   `LENGTH ERROR`.
+- An event registered with the onEvent syntax (`('Event' 'onSelect' 'CB')`) reaches its
+  callback and `⎕DQ` as `⎕WC` reports it: a ref to the object, and the event name without
+  `on` (`'Select'`). `on30` is `onSelect`.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 
