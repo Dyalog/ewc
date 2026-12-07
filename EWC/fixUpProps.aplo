@@ -48,13 +48,6 @@
 
      :Case 'Picture'
          val←,⊆ix⊃values
-     ⍝ Picture is a bitmap or icon name, or a (name style) pair -- or, when the
-     ⍝ Image has several Points, ONE NAME PER POINT. ⎕WC accepts that last form
-     ⍝ and applications use it to draw a row of images from a single object.
-     ⍝
-     ⍝ Coercing to two elements turned the SECOND name into a style code, so
-     ⍝ such an Image drew nothing at all: the client indexes Picture per point,
-     ⍝ found a number where a name should be, and rendered an empty window.
          :If (type≡'image')∧(1<≢val)∧∧/isChar¨val
              (ix⊃values)←val      ⍝ one picture per point
          :Else

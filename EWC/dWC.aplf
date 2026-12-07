@@ -18,12 +18,7 @@
      →0⊣R←nsname caller.⎕WC Props
  :EndIf
 
- ⍝ Only a form tagged ('Primary' 1) is rendered in flow, the rest float; the
- ⍝ client infers nothing (findPrimaryFormID). A legacy ⎕WC application cannot
- ⍝ opt in, because ⎕WC has no such property, so its second form would replace
- ⍝ its first. PRIMARYFIRSTFORM lets the host say "treat this app's first form
- ⍝ as the base" without the application knowing. Off by default: untagged apps
- ⍝ keep the behaviour they have.
+ ⍝ ⎕WC has no Primary property, so PRIMARYFIRSTFORM lets a legacy app's first Form be the base window
  :If type≡'form'
  :AndIf PRIMARYFIRSTFORM
  :AndIf ~(⊂'primary')∊propnames
@@ -62,12 +57,7 @@
  propnames[ix]←AllProps[allprops⍳lcp[ix]] ⍝ Properly cased names
  valid[ix]←1
 
- ⍝ Deprecated properties are accepted for compatibility but no longer exist, so
- ⍝ drop them rather than carrying them forward. They are absent from PropList,
- ⍝ the client has no use for them, and '3D' is not a well-formed APL name --
- ⍝ leaving it in propnames makes the generated assignment below parse as two
- ⍝ names, `3` and `D`, and fail with VALUE ERROR. Legacy ⎕WC code passes
- ⍝ ('3D' 'None') on forms routinely, so this is on the common path.
+ ⍝ Drop deprecated properties: '3D' is not a valid name for the assignment below
  :If ∨/m←(⎕C propnames)∊⎕C deprecatedprops
      (values propnames valid)←(~m)∘/¨values propnames valid
  :EndIf
@@ -119,19 +109,8 @@
          msg ⎕SIGNAL 11
      :EndIf
      m←~PropList∊propnames
-     ⍝ ⎕WG must report what ⎕WC was given, but the client needs fixUpProps'
-     ⍝ normalised form. They are not the same thing for Points (and Radius, and
-     ⍝ Size on the shape classes): the client wants parallel Y/X arrays --
-     ⍝ Points[0].map((y,i)=>[Points[1][i],y]) -- so a simple `0 3` is normalised
-     ⍝ to `(,0)(,3)`. Storing that in the DOM makes ⎕WG'Points' nested where ⎕WC
-     ⍝ returns it simple, and arithmetic on it then fails with DOMAIN ERROR --
-     ⍝ hit-testing drawn children against the pointer being the obvious victim.
-     ⍝
-     ⍝ So the client keeps the normalised values and the DOM keeps the originals.
-     ⍝ Indexed, not masked: resolveBits and resolveMsgBoxBtns append to
-     ⍝ propnames/values after rawvalues was taken, so the two are no longer the
-     ⍝ same length and a mask would not line up. The positions of the original
-     ⍝ properties are unchanged by appending, so indices are safe.
+     ⍝ ⎕WG returns what ⎕WC was given; fixUpProps' nested shapes are for the client only
+     ⍝ Indexed, not masked: values may have grown since rawvalues was taken
      domvalues←values
      ix←⍸propnames∊'Points' 'Radius' 'Size'
      domvalues[ix]←rawvalues[ix]
@@ -206,19 +185,7 @@
      ∘∘∘
  :EndIf
 
- ⍝ Register creation order. ⎕WN must report children in CREATION order to
- ⍝ match ⎕WC, but the server-side DOM is a namespace and ⎕NL sorts. Applications
- ⍝ that hit-test drawn children by pairing ⎕WN with ⎕WG'Points' get a silently
- ⍝ permuted mapping otherwise -- no error, just the wrong object.
- ⍝
- ⍝ The register lives HERE rather than as a property on each object, because in
- ⍝ DIRECT mode every object is proxied by 2(700⌶) and reading a property back
- ⍝ out of one from ∆WN means dotting into the proxy, which is what ∆WN is
- ⍝ already having to work around. A plain vector in EWC needs no dotting at all.
- ⍝
- ⍝ Re-registering drops the old entry first: applications delete and recreate
- ⍝ objects freely (a card game redraws a pile on every move), and a stale entry
- ⍝ would pin the object to its original position for ever.
+ ⍝ Creation order for ∆WN (⎕NL sorts). Kept here, not on the object, to avoid dotting into proxies
  :If 2=⎕NC'fullname'   ⍝ only set on the non-USEWIN32 path
      WCORDER←(WCORDER≢¨⊂fullname)/WCORDER
      WCORDER,←⊂fullname
