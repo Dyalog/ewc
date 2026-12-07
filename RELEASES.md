@@ -39,6 +39,8 @@
   `⎕WC`.
 - A mouse event goes only to the object under the pointer, as in `⎕WC`: clicking a `Button` no
   longer also raises `MouseDown` and `MouseUp` on the `Form` it is in.
+- `⎕WG 'Visible'` on a `Button`, `ColorButton`, `Combo` or `Edit` that was never given
+  `Visible` returns `1`, as `⎕WG` does; it returned `0`.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 
