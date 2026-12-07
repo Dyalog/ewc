@@ -70,6 +70,7 @@
  :EndTrap
 
  (events fns)←↓⍉↑event
+ events←eventNameOf¨events ⍝ Registered by number or by name
  formClose←('Form'≡gui⍎ID,'.Type')∧'Close'≡Event
  :If ~formClose∨∨/m←(⎕C¨t←(⊂Event),⊂'on',Event)∊⎕C¨events  ⍝ ⎕WC event names are case-insensitive
     'E'Log'*** No callback defined for event ',Event,' on object ',ID
@@ -88,8 +89,7 @@
      ∘∘∘
  :EndIf
 
- ⍝ ⎕WC reports the event NUMBER to user code; see eventNumber.
- msgevent←eventNumber Event
+ msgevent←gui eventAsRegistered ID Event
 
  res←execUserCode info code ((ID msgevent),Info)
 

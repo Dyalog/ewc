@@ -3,21 +3,7 @@
 
  caller←findCaller
 
- ⍝ Nesting depth, counted explicitly rather than read off ⎕SI.
- ⍝
- ⍝ It used to be `1⌈+/⎕SI∊⊂'∆DQ'`, which cannot see the outer ⎕DQ at all:
- ⍝ callbacks are dispatched through execUserCode's 86⌶, so a modal opened from
- ⍝ a callback has a stack like
- ⍝     ∆DQ QUESTION REDEAL SETUP ...
- ⍝ with no trace of the ∆DQ that dispatched it. The nested call therefore
- ⍝ computed level 1 and reused TIMER1 -- the very object the outer ⎕DQ was
- ⍝ waiting on. Answering the modal satisfied BOTH: the outer ⎕DQ returned, its
- ⍝ caller ran to completion, and the application was left drawn on screen but
- ⍝ dead, ignoring every event. Opening a modal from a callback is one of the
- ⍝ most common ⎕WC patterns there is, so this is not a corner.
- ⍝
- ⍝ Depth is per thread: separate threads run independent ⎕DQs and must not
- ⍝ share a queue.
+ ⍝ Nesting depth per thread. Not from ⎕SI: callbacks run with EWC frames hidden, so the outer ∆DQ is invisible
  tid←⎕TID
  :If 2≠caller._EWC.⎕NC'DQTIDS'
      caller._EWC.(DQTIDS DQDEPTHS)←⍬ ⍬
@@ -83,12 +69,8 @@
  :If 0≠≢R
      z←⊢/R
      :If 9=⎕NC'z.Event'
-         ⍝ eventNumber for the same reason processEvent uses it: ⎕WC reports
-         ⍝ events numerically, and ⎕DQ's result is the other route back into
-         ⍝ user code. `R←61=2⊃⎕DQ'QUESTION_MSGBOX'` -- the standard way to ask
-         ⍝ which button a Query box got -- compares against a character vector
-         ⍝ otherwise, yielding a boolean vector and a RANK ERROR in the caller.
-         R←z.Event.((ID(#.EWC.eventNumber EventName)),{6::⍵ ⋄ Info}⍬) ⍝ /// Need a proper queue
+         R←z.Event.((ID EventName),{6::⍵ ⋄ Info}⍬) ⍝ /// Need a proper queue
+         R[2]←⊂({9=⍵.⎕NC'_EWC_GUI_NS':⍵._EWC_GUI_NS ⋄ ⍵}caller)eventAsRegistered R[1 2]
      :Else
          ∘∘∘
      :EndIf ⍝ Else return R as is

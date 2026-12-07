@@ -1,0 +1,13 @@
+ r←gui eventAsRegistered(id event);reg;key;i
+⍝ event as id's Event property registered it: its number if registered by number, else unchanged
+⍝ ⎕WC reports events in the form they were registered: ('Event' 30 'CB') gets 30, ('Event' 'Select' 'CB') 'Select'
+ r←event
+ :Trap 0
+     reg←⊃¨gui⍎id,'.Event'
+     key←{~isChar ⍵:⍵ ⋄ ⎕C(2×'on'≡⎕C 2↑⍵)↓⍵}∘eventNameOf
+     i←(key¨reg)⍳⊂key event
+     :If i≤≢reg
+     :AndIf ~isChar i⊃reg
+         r←i⊃reg
+     :EndIf
+ :EndTrap
