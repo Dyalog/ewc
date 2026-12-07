@@ -56,7 +56,8 @@ const Button = ({
 
   const ImageData = findCurrentData(Picture && Picture[0]);
 
-  const buttonEvent = data.Properties.Event && data?.Properties?.Event[0];
+  // A click is the Select event: send it only if Select is registered, whatever else is
+  const buttonEvent = data?.Properties?.Event?.some((item) => item[0] === 'Select');
 
   const imageStyles = getImageStyles(Picture && Picture[1], ImageData);
   // From props on every render, never via an effect: a WG Posn measures the DOM
@@ -113,7 +114,7 @@ const Button = ({
 //       console.log(
 //         JSON.stringify({
 //           Event: {
-//             EventName: buttonEvent[0],
+//             EventName: 'Select',
 //             ID: data?.ID,
 //           },
 //         })
@@ -146,7 +147,7 @@ const Button = ({
       socket.send(
         JSON.stringify({
           Event: {
-            EventName: buttonEvent[0],
+            EventName: 'Select',
             ID: data?.ID,
           },
         })

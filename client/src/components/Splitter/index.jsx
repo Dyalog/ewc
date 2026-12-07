@@ -11,7 +11,6 @@ const Splitter = ({ data }) => {
   const { handleData } = useAppData();
   let formWidth = 800;
   let formHeight = 800;
-  const emitEvent = Event && Event[0];
 
   const initializeSplitterDimensions = () => {
     if (Style && Style == 'Horz') {
@@ -29,7 +28,7 @@ const Splitter = ({ data }) => {
             data?.ID,
             JSON.stringify({
               Event: {
-                EventName: emitEvent && emitEvent[0],
+                EventName: 'EndSplit',
                 ID: data.ID,
                 Info: Posn,
                 Size: [3, Size[1]],
@@ -77,7 +76,7 @@ const Splitter = ({ data }) => {
         data?.ID,
         JSON.stringify({
           Event: {
-            EventName: emitEvent && emitEvent[0],
+            EventName: 'EndSplit',
             ID: data.ID,
             Info: Posn,
             Size: [formHeight, 3],

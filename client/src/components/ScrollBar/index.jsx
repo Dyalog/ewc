@@ -25,7 +25,6 @@ const ScrollBar = ({ data }) => {
   const [scaledValue, setScaledValue] = useState(rangedThumb);
   const [tempScaledValue, setTempScaledValue] = useState(rangedThumb);
   const [showButtons, setShowButtons] = useState(false);
-  const emitEvent = Event && Event[0];
   const parentSize = JSON.parse(localStorage.getItem('formDimension'));
   const { socket, handleData, setProceed, proceedEventArray, setProceedEventArray, nqEvents } = useAppData();
   // Edge-anchoring for Attach is handled by the shared hook (single source of
@@ -223,7 +222,7 @@ const ScrollBar = ({ data }) => {
       if (data?.Properties?.Step) {
         const scrollEvent = JSON.stringify({
           Event: {
-            EventName: emitEvent && emitEvent[0],
+            EventName: 'Scroll',
             ID: data?.ID,
             EventID: eventId,
             Info: [
@@ -240,7 +239,7 @@ const ScrollBar = ({ data }) => {
       } else {
         const scrollEvent = JSON.stringify({
           Event: {
-            EventName: emitEvent && emitEvent[0],
+            EventName: 'Scroll',
             ID: data?.ID,
             EventID: eventId,
             Info: [
@@ -290,7 +289,7 @@ const ScrollBar = ({ data }) => {
         data.ID,
         JSON.stringify({
           Event: {
-            EventName: emitEvent && emitEvent[0],
+            EventName: 'Scroll',
             ID: data?.ID,
             Info: [-1, Math.round(newScaledValue)],
           },

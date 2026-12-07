@@ -6,7 +6,6 @@ const TabButton = ({ data, handleTabClick, activeTab, bgColor, fontColor, active
   const { socket } = useAppData();
   const { Caption, Event , CSS} = data?.Properties;
 
-  const emitEvent = Event && Event[0];
   const customStyles = parseFlexStyles(CSS)
 
   const isActive = activeTab == data?.ID;
@@ -46,7 +45,7 @@ const TabButton = ({ data, handleTabClick, activeTab, bgColor, fontColor, active
 //         console.log(
 //           JSON.stringify({
 //             Event: {
-//               EventName: emitEvent && emitEvent[0],
+//               EventName: 'Select',
 //               ID: data?.ID,
 //               Info: [data?.ID],
 //             },
@@ -57,7 +56,7 @@ const TabButton = ({ data, handleTabClick, activeTab, bgColor, fontColor, active
           'lastEvent',
           JSON.stringify({
             Event: {
-              EventName: emitEvent && emitEvent[0],
+              EventName: 'Select',
               ID: data?.ID,
               Info: [data?.ID],
             },
@@ -67,7 +66,7 @@ const TabButton = ({ data, handleTabClick, activeTab, bgColor, fontColor, active
         socket.send(
           JSON.stringify({
             Event: {
-              EventName: emitEvent && emitEvent[0],
+              EventName: 'Select',
               ID: data?.ID,
               Info: [data?.ID],
             },

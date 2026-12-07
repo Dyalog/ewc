@@ -26,6 +26,9 @@
 - An event can be registered by assignment, `F.B.onSelect←'CB'`, the onEvent syntax `⎕WC`
   documents: `'X' 42` is callback `X` with argument `42`, `on30` is `onSelect`, and as in `⎕WC`
   the name is case-sensitive (`F.B.onselect←'CB'` just makes a variable). It used to do nothing.
+- Clicking a `Button` or `TabButton`, scrolling a `Scroll` and ending a split report `Select`,
+  `Scroll` and `EndSplit`. They reported whichever event was registered first, so a `Button`
+  with `MouseUp` registered before `Select` reported every click as `MouseUp`.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 

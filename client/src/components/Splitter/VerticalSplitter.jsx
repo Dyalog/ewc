@@ -81,7 +81,7 @@ const VerticalSplitter = ({ data }) => {
       data?.ID,
       JSON.stringify({
         Event: {
-          EventName: emitEvent && emitEvent[0],
+          EventName: 'EndSplit',
           ID: data.ID,
           Info: [0, Math.round(calculateLeft)],
           Size: [formHeight, 3],
@@ -95,7 +95,6 @@ const VerticalSplitter = ({ data }) => {
 
   let formWidth = dimensions.width;
   let formHeight = dimensions.height;
-  const emitEvent = Event && Event[0];
   let verticalStyles = {
     width: '3px',
     height: '100%',
@@ -161,7 +160,7 @@ const VerticalSplitter = ({ data }) => {
           data?.ID,
           JSON.stringify({
             Event: {
-              EventName: emitEvent && emitEvent[0],
+              EventName: 'EndSplit',
               ID: data.ID,
               Info: [0, newLeft],
               Size: [formHeight, 3],

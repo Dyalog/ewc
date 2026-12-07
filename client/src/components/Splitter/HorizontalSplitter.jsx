@@ -128,7 +128,6 @@ const HorizontalSplitter = ({ data }) => {
   }, [dimensions]);
 
   let formHeight = dimensions.height;
-  const emitEvent = Event && Event[0];
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -171,7 +170,7 @@ const HorizontalSplitter = ({ data }) => {
           data?.ID,
           JSON.stringify({
             Event: {
-              EventName: emitEvent && emitEvent[0],
+              EventName: 'EndSplit',
               ID: data.ID,
               Info: [newTop, 0],
               Size: [3, formHeight],
