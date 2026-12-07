@@ -10,6 +10,22 @@
   one.
   - `EWC.UNSUPPORTEDLOG` (default `ewc-unsupported.log`) collects those reports and
   nothing else, so it can be sent to Dyalog as it stands after exercising an application.
+- `Static`, `Separator` and `Locator` classes.
+- `EWC.PRIMARYFIRSTFORM` treats an application's first Form as `('Primary' 1)`, for
+  `⎕WC` code that cannot set it.
+
+### Improved
+
+- Events registered by number (`('Event' 30 'CB')`) now fire, and callbacks and `⎕DQ`
+  report the event in the form it was registered. `⎕NQ` accepts either form.
+- A modal `⎕DQ` opened from a callback no longer ends the outer `⎕DQ`.
+- `⎕WN` lists children in creation order, and works in DIRECT mode.
+- `⎕WG` returns `Points`, `Radius` and `Size` as `⎕WC` was given them.
+- Legacy property names (`Bitmap`, `Font`, `Cursor`, ...) are mapped to their current ones.
+- `Bitmap`/`Icon` accept `Bits` with `CMap`; an `Image` takes one `Picture` per point.
+- A `MsgBox` without `Btns` gets the buttons its `Style` implies.
+- `('3D' ...)` on a Form no longer fails.
+- `MenuItem` supports `Active` and `Checked`; `Menu` supports `Align`.
 
 ## [v0.6.1] - 2026-09-22
 
