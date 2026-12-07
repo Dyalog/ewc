@@ -1,4 +1,4 @@
- {R}←{Mode}∆NQ Event;caller;NQ;nq;msg;z;⎕TRAP;ID;conn;name;tkn;type;class;objref;event;i;fn;ok;hr;hdr;posn;size;methods;method;immediate;f;j;m;t;menu;e;nsname;Name;given;names
+ {R}←{Mode}∆NQ Event;obj;caller;NQ;nq;msg;z;⎕TRAP;ID;conn;name;tkn;type;class;objref;event;i;fn;ok;hr;hdr;posn;size;methods;method;immediate;f;j;m;t;menu;e;nsname;Name;given;names
 ⍝ Modes:
 ⍝ 0: Add to event queue (default). Result = ''.
 ⍝ 1: Invoke callback function immediately. Enqueue result if relevant. Result = Event (possibly modified).
@@ -21,7 +21,10 @@
  :If (,¨1↑Event)∊,¨'.' '#' '⎕SE' ⍝ Pass NQ to system objects through, in the caller's space as native ⎕NQ runs
      →0⊣R←Mode(⊃(⎕RSI~TOOLSPACES),#).⎕NQ Event
  :EndIf
- given←2⊃Event                  ⍝ A callback run from here gets the event as ⎕NQ gave it
+ given←canonicalEvent 2⊃Event   ⍝ A callback run from here gets the event as ⎕NQ gave it, in its documented spelling
+ :If (isChar given)∧(2<≢given)∧'on'≡2↑given ⍝ As ⎕NQ: onSelect registers an event but is not one
+     ⎕SIGNAL⊂('EN' 11)('Message' 'The event contains an invalid object or event name')
+ :EndIf
  Event[2]←⊂eventNameOf given    ⍝ Number or name, matched and sent by name
 
  'N' Log 'Mode ',(⍕Mode),', ',(,⍕Event),' ',showCallStack
@@ -48,18 +51,19 @@
  :EndIf
 
  event←objref.Event
- names←{0::⍬ ⋄ eventNameOf¨⊃¨⍵}event
+ names←{0::⍬ ⋄ eventKey¨⊃¨⍵}event ⍝ However it was registered: 30, 'Select' or 'onSelect'
 
- :If (≢event)≥i←names⍳Event[2] ⍝ Object has an event handler defined
+ :If (≢event)≥i←names⍳⊂eventKey given ⍝ Object has an event handler defined
      fn←ok←1 ⍝ Action not prohibited
-     :If (Mode=1)∨m←(Mode≠2)∧(≢event)≥j←⌊/names⍳(⊂'Close')∩Event[2] ⍝ HTMLrenderer related events
+     :If (Mode=1)∨m←(Mode≠2)∧(≢event)≥j←⌊/names⍳(⊂'Close')∩⊂eventKey given ⍝ HTMLrenderer related events
          fn←⊃e←,⊆(((1+m)⊃i j),2)⊃event
          :If isChar fn
          :AndIf 3=caller.⎕NC fn
              :Trap 85
                  f←(⍕caller),'.',fn
                  'N' Log 'Invoking ',f
-                 ok←0(85⌶)((2=≢e)/'(2⊃e)'),f,'(1↑caller removeCaller ⊃Event),(⊂given),2↓Event'
+                 obj←{'on'≡2↑⍵:objref ⋄ ⊃caller removeCaller ⊃Event}⍕(((1+m)⊃i j),1)⊃event ⍝ ⎕WC passes a ref for onSelect
+                 ok←0(85⌶)((2=≢e)/'(2⊃e)'),f,' obj(given),2↓Event'
              :EndTrap
          :EndIf
      :EndIf

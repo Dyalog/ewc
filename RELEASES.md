@@ -12,6 +12,10 @@
 - An event registered with the onEvent syntax (`('Event' 'onSelect' 'CB')`) reaches its
   callback and `⎕DQ` as `⎕WC` reports it: a ref to the object, and the event name without
   `on` (`'Select'`). `on30` is `onSelect`.
+- `⎕NQ` finds a callback however its event was registered and spelled
+  (`1 ⎕NQ 'B' 'select'` runs a callback registered as `30` or `'onSelect'`), passes the event in
+  its documented spelling, passes a ref for an onEvent registration, and rejects `'onSelect'` as
+  an event name with a `DOMAIN ERROR`, as `⎕NQ` does.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 
