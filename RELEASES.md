@@ -35,6 +35,8 @@
   whether or not there is a callback, or the array a callback returns in its place.
 - `⎕NQ` with a name that is neither an event nor a method of the object, such as
   `1 ⎕NQ 'B' 'Selct'`, is a `DOMAIN ERROR`, as in `⎕NQ`.
+- An empty callback name, `('Event' 'Select' '')`, is a `DOMAIN ERROR` on a `⎕WC` class, as in
+  `⎕WC`.
 - Handling an event no longer appends its name to the class's `SupportedEvents.apla`
   through Link, which wrote whatever spelling the application registered into the source.
 
