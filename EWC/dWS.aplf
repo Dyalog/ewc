@@ -95,6 +95,7 @@
      m←1≠≢values ⍝ multi
      expr←'.',(m/'('),(⍕names),(~m)↓')←',m↓'⊃values'
      REF←⍎fullname←(⍕caller),'.',nsname
+     R←{1=≢⍵:⊃⍵ ⋄ ⍵}{6::⍬ ⋄ REF⍎⍵}¨names ⍝ As ⎕WS: the values before this change
      ⍎'REF',expr ⍝ Update "server-side DOM"
      :If 'grid'≡⎕C type
      :AndIf (⊂'Values')∊names
