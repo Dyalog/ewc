@@ -1,4 +1,4 @@
-import { test, expect, Browser, Page } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 import { connectAndFindEWCPage } from '../helpers/cdp-helper';
 import { navigateToDemo } from '../helpers/navigation';
 
@@ -10,12 +10,10 @@ const CDP_PORT = parseInt(process.env.CDP_PORT || '8080', 10);
 //          Bug 6 (localStorage race at 2 nesting levels),
 //          Font inheritance chain, BCol isolation, EdgeStyle at multiple levels
 test.describe('DemoSubFormNested', () => {
-  let browser: Browser;
   let page: Page;
 
   test.beforeAll(async () => {
     const result = await connectAndFindEWCPage(CDP_PORT);
-    browser = result.browser;
     page = await navigateToDemo(result.page, 'SubFormNested', '#F1\\.OUTER', 10000);
   });
 
@@ -278,11 +276,9 @@ test.describe('DemoSubFormNested', () => {
     const btn = page.locator('#F1\\.OUTER\\.INNER\\.BTN1');
     await btn.click();
 
-    await page.waitForTimeout(800);
-    const text = await result.textContent();
-    // Result label should no longer be the initial "(none)"
-    expect(text).not.toBe('(none)');
-    expect(text).toContain('F1.OUTER.INNER.BTN1');
+    // Retry rather than a fixed wait: the label still shows the previous
+    // test's UPDATEBTN event until this round-trip lands.
+    await expect(result).toContainText('F1.OUTER.INNER.BTN1', { timeout: 5000 });
   });
 
   // ─────────────────────────────────────────────────────────────
