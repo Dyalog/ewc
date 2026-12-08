@@ -1,4 +1,4 @@
-import { test, expect, Browser, Page } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 import { connectAndFindEWCPage } from '../helpers/cdp-helper';
 import { navigateToDemo } from '../helpers/navigation';
 
@@ -9,12 +9,10 @@ const CDP_PORT = parseInt(process.env.CDP_PORT || '8080', 10);
 //          Bug 6 (Combo localStorage race on parentSize),
 //          Bug 7 (Button getElementById race on SubForm element)
 test.describe('DemoSubFormCombo', () => {
-  let browser: Browser;
   let page: Page;
 
   test.beforeAll(async () => {
     const result = await connectAndFindEWCPage(CDP_PORT);
-    browser = result.browser;
     page = await navigateToDemo(result.page, 'SubFormCombo', '#F1\\.SF\\.COMBO1', 10000);
   });
 
@@ -54,6 +52,8 @@ test.describe('DemoSubFormCombo', () => {
     expect(count).toBe(5);
 
     await page.keyboard.press('Escape');
+    // The next test's click would otherwise toggle a still-open dropdown shut
+    await expect(combo).toHaveAttribute('aria-expanded', 'false');
   });
 
   // ─────────────────────────────────────────────────────────────
