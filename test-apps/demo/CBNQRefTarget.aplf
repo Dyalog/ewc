@@ -1,0 +1,4 @@
+ CBNQRefTarget msg
+⍝ DemoNQQueue: F1.RTARGET's callback, numbering its calls
+ REFHITS+←1
+ 'F1.QUEUED'eWS'Caption'('Ref target callback ',(⍕REFHITS),': ',⍕2⊃msg)
