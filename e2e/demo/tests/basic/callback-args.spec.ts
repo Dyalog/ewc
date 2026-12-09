@@ -61,6 +61,11 @@ test.describe('DemoCallbackArgs', () => {
     await expect(out()).toHaveText('niladic');
   });
 
+  test('async callback (fn&) runs', async () => {
+    await page.locator('#F1\\.ASYNC').click();
+    await expect(out()).toHaveText('async: ≢⍵=2 event=Select');
+  });
+
   // Native '.'⎕WG'Event' names the callback relative to where it runs, so from
   // the app's namespace it is plain CBArgsWinIni - via ⎕WG and eWG alike.
   test('Root WinIniChange bound via eWS resolves in the app, not #.EWC', async () => {

@@ -37,8 +37,13 @@
  'P'Log'    ',call,' call to ',1⊃event
 
  x←(⎕RSI∊⎕THIS)⍳0 ⍝ How far up the stack to go to escape EWC
- :If async
-    res←⍬ ⊣ x 0 (86⌶)&expr
+ :If async ⍝ Not via 86⌶ or 43⌶87: hiding the parent thread's frames from a new thread is an INTERNAL ERROR (20.0)
+    res←⍬
+    :Select call
+    :Case 'Dyadic' ⋄ f←ns⍎fn ⋄ {}larg f&eventargs
+    :Case 'Monadic' ⋄ f←ns⍎fn ⋄ {}f&eventargs
+    :Else ⋄ {}ns⍎&expr
+    :EndSelect
  :ElseIf CALLHIDDEN∧call≢'Niladic'
     ⍝ Call the function itself with EWC's frames hidden (43⌶87), as ⎕DQ calls a
     ⍝ callback. 86⌶ ⍎s an expression instead, so an error escaping the callback -

@@ -4,7 +4,7 @@
 ⍝ extra on the left, whenever fn can take a left argument - dyadic OR
 ⍝ ambivalent ({⍺}fn); a monadic fn gets just the event message, the extra
 ⍝ dropped; a niladic fn gets nothing. Each button reports in F1.OUT what its
-⍝ callback actually received.
+⍝ callback actually received. An async callback (fn&) runs too.
 ⍝
 ⍝ Root's events - WinIniChange here, but any of them - pass through eWS/eWG/eNQ
 ⍝ to native ⎕WS/⎕WG/⎕NQ, and must behave as if called from this namespace.
@@ -15,14 +15,15 @@
  EWC.CONNECTED←connected
 
  F←'F1'
- F eWC'Form' 'Callback Arguments'(50 50)(210 420)('Coord' 'Pixel')
+ F eWC'Form' 'Callback Arguments'(50 50)(306 420)('Coord' 'Pixel')
  (F,'.DYA')eWC'Button' 'Dyadic + extra'(12 12)(24 190)('Event' 'Select' 'CBArgsDyadic' 466)
  (F,'.AMB')eWC'Button' 'Ambivalent + extra'(12 212)(24 190)('Event' 'Select' 'CBArgsAmbivalent' 466)
  (F,'.AMB0')eWC'Button' 'Ambivalent, no extra'(44 12)(24 190)('Event' 'Select' 'CBArgsAmbivalent')
  (F,'.MON')eWC'Button' 'Monadic + extra'(44 212)(24 190)('Event' 'Select' 'CBArgsMonadic' 466)
  (F,'.NIL')eWC'Button' 'Niladic + extra'(76 12)(24 190)('Event' 'Select' 'CBArgsNiladic' 466)
  (F,'.FIRE')eWC'Button' 'Fire WinIniChange'(76 212)(24 190)('Event' 'Select' 'CBArgsFireWinIni')
- (F,'.OUT')eWC'Label' 'Click a button'(114 12)(22 396)
+ (F,'.ASYNC')eWC'Button' 'Async (fn&)'(108 12)(24 190)('Event' 'Select' 'CBArgsAsync&')
+ (F,'.OUT')eWC'Label' 'Click a button'(210 12)(22 396)
 
  ⍝ The name bound to Root's WinIniChange, from an 'Event' property value
  Pick←{e←{2=|≡⍵:,⊂⍵ ⋄ ⍵}⍵ ⋄ e←('WinIniChange'∘≡¨⊃¨e)/e ⋄ 0=≢e:'unsupported' ⋄ ⍕2⊃⊃e}
@@ -34,7 +35,7 @@
  :Else
      cb←cbe←'unsupported'               ⍝ No Root WinIniChange on this platform
  :EndTrap
- (F,'.ROOT')eWC'Label'('Root WinIniChange: ',cb,(cb≢cbe)/', eWG says ',cbe)(142 12)(22 396)
+ (F,'.ROOT')eWC'Label'('Root WinIniChange: ',cb,(cb≢cbe)/', eWG says ',cbe)(238 12)(22 396)
 
  ⍝ eNQ on Root likewise: a method argument naming an object - a native Font
  ⍝ here - must be found in this namespace, as native ⎕NQ finds it
@@ -46,4 +47,4 @@
      nq←'unsupported'
  :EndTrap
  ⎕EX'CBARGSFONT'
- (F,'.NQ')eWC'Label'('Root GetTextSize via eNQ: ',nq)(170 12)(22 396)
+ (F,'.NQ')eWC'Label'('Root GetTextSize via eNQ: ',nq)(266 12)(22 396)
