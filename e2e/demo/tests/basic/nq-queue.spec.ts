@@ -10,6 +10,31 @@ const CDP_PORT = parseInt(process.env.CDP_PORT || '8080', 10);
 // actions both and runs their callbacks, which report in F1.
 //
 // Regression (#591): a ⎕NQ'd Timer event was not actioned under such an eDQ.
+//
+// eNQ also takes a ref to the object, as ⎕NQ does.
+// Regression (#592): eNQ took only a name.
+test.describe('DemoNQQueue by ref', () => {
+  let page: Page;
+  const queued = () => page.locator('#F1\\.QUEUED');
+
+  test.beforeAll(async () => {
+    const result = await connectAndFindEWCPage(CDP_PORT);
+    page = await navigateToDemo(result.page, 'NQQueue', '#F1\\.BYREF0', 10000);
+  });
+
+  test('eNQ by ref queues the event, and the callback runs once', async () => {
+    await page.locator('#F1\\.BYREF0').click();
+    await expect(queued()).toHaveText('Ref target callback 1: Select');
+    await page.waitForTimeout(500);
+    await expect(queued()).toHaveText('Ref target callback 1: Select');
+  });
+
+  test('1 eNQ by ref runs the callback', async () => {
+    await page.locator('#F1\\.BYREF1').click();
+    await expect(queued()).toHaveText('Ref target callback 2: Select');
+  });
+});
+
 test.describe('DemoNQQueue', () => {
   let page: Page;
 

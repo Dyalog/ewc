@@ -1,9 +1,13 @@
  DemoNQQueue connected
-⍝ Events a callback queues with ⎕NQ or eNQ under a nested eDQ are actioned
+⍝ Events a callback queues with ⎕NQ or eNQ under a nested eDQ are actioned,
+⍝ and eNQ takes a ref to the object as well as its name
  EWC.CONNECTED←connected
- TARGETHITS←0
+ REFHITS←TARGETHITS←0
 
  'F1'eWC'Form' 'NQ Queue'(50 50)(110 460)('Coord' 'Pixel')('Primary' 1) ⍝ F2 floats over it
- 'F1.OPEN'eWC'Button' 'Open a nested eDQ'(12 12)(24 215)('Event' 'Select' 'CBNQOpen')
+ 'F1.OPEN'eWC'Button' 'Open a nested eDQ'(12 12)(24 140)('Event' 'Select' 'CBNQOpen')
+ 'F1.BYREF0'eWC'Button' 'eNQ by ref'(12 160)(24 140)('Event' 'Select' 'CBNQByRef')
+ 'F1.BYREF1'eWC'Button' '1 eNQ by ref'(12 308)(24 140)('Event' 'Select' 'CBNQByRef')
+ 'F1.RTARGET'eWC'Button' ''(0 0)(0 0)('Visible' 0)('Event' 'Select' 'CBNQRefTarget')
  'F1.NATIVE'eWC'Label' ''(48 12)(22 436)
  'F1.QUEUED'eWC'Label' ''(76 12)(22 436)
