@@ -1,29 +1,5 @@
 # Releases
 
-## [Unreleased]
-
-### New
-
-- `EWC.UNSUPPORTED` decides what happens when an application uses a `⎕WC` class or
-  property EWC does not implement: `0` reports it in the session, `1` (the default) reports it and
-  collects it in `EWC.UNSUPPORTEDLOG`, `2` signals a `DOMAIN ERROR` so you stop on each
-  one.
-  - `EWC.UNSUPPORTEDLOG` (default `ewc-unsupported.log`) collects those reports and
-  nothing else, so it can be sent to Dyalog as it stands after exercising an application.
-
-### Improved
-
-- A client served over plain HTTP from a host other than `localhost` no longer
-  fails on keyboard, `Grid`, `Edit` and `Scroll` events. They use the crypto
-  library, which is HTTPS only.
-
-### Documentation
-
-- The User Guide gains an "Extending EWC" section: an introduction to plugins,
-  the plugin architecture (registration contract, class definitions, resource
-  serving, injection, the client-side registry), and a tutorial that wraps
-  globe.gl as an EWC class from empty folder to spinning choropleth.
-
 ## [v0.6.1] - 2026-09-22
 
 ### Caution

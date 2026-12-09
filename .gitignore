@@ -69,4 +69,3 @@ aplcore
 # mkdocs output
 /site/
 /test-apps/demo/images/ribbonimages/*
-Thumbs.db
