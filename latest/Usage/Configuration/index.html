@@ -622,6 +622,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#primaryfirstform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRIMARYFIRSTFORM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#logmodes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2353,6 +2364,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#primaryfirstform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRIMARYFIRSTFORM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#logmodes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2522,7 +2544,12 @@ text was written, FontMap was a 2-column matrix containing the following fonts:<
 </tr>
 </tbody>
 </table>
-<p>You can set</p>
+<p>You can set <code>EWC.FONTMAP</code> to your own 2-column matrix before calling <code>EWC.Init</code>.</p>
+<h2 id="primaryfirstform">PRIMARYFIRSTFORM</h2>
+<p>In Browser and Multi modes, only a Form created with <code>('Primary' 1)</code> is rendered as
+the base window; other Forms float above it. <code>⎕WC</code> has no <code>Primary</code> property, so an
+existing application cannot ask for this. Set <code>EWC.PRIMARYFIRSTFORM←1</code> before
+<code>EWC.Init</code> to treat the first Form an application creates as Primary. Defaults to 0.</p>
 <h2 id="logmodes">LOGMODES</h2>
 <p>This variable allows you to control the log messages that are output to the session
 while running EWC. At this stage in the development of EWC, all messages are output
