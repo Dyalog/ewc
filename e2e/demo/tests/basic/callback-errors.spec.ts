@@ -38,7 +38,7 @@ test.describe('DemoCallbackErrors', () => {
   // Run a case under EWC: open the nested eDQ, then make its callback fail
   const ewcCase = async (button: string) => {
     await clear();
-    await page.locator('#F1\\.EWC').click();
+    await page.locator('#F1\\.NESTED').click();
     await page.locator(`#F2\\.${button}`).click();
     await expect(out()).toHaveText(/^ewc /);
   };
