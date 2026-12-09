@@ -5,6 +5,7 @@
  'CallbackArgs'
  'CallbackErrors'
  'DQGap'
+ 'NQQueue'
  'Combo'
  'EdgeStyle'
  'EditKeyPress'

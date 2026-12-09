@@ -1,0 +1,11 @@
+ CBNQOpen msg
+⍝ DemoNQQueue: eDQ F2 from a callback; F2's buttons queue events with ⎕NQ and eNQ
+ 'NQTIMER'⎕WC'Timer'('Interval' 3600000)('Event' 'Timer' 'CBNQTimer') ⍝ Active: an inactive Timer ignores ⎕NQ
+ 'F2'eWC'Form' 'Queue an event'(200 50)(48 460)('Coord' 'Pixel')
+ 'F2.NATIVE'eWC'Button' '⎕NQ a Timer'(12 12)(24 105)('Event' 'Select' 'CBNQNative')
+ 'F2.QUEUE'eWC'Button' 'eNQ a Button'(12 125)(24 105)('Event' 'Select' 'CBNQQueue')
+ 'F2.TARGET'eWC'Button' 'Target'(12 238)(24 105)('Event' 'Select' 'CBNQTarget')
+ 'F2.DONE'eWC'Button' 'Done'(12 351)(24 97)('Event' 'Select' 1)
+ {}eDQ'F2'
+ eEX'F2'
+ ⎕EX'NQTIMER'

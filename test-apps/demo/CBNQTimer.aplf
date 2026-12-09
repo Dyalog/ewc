@@ -1,0 +1,3 @@
+ CBNQTimer msg
+⍝ DemoNQQueue: the native Timer's callback
+ 'F1.NATIVE'eWS'Caption'('Timer callback: ',⍕1↓msg)

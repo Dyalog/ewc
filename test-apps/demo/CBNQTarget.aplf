@@ -1,0 +1,3 @@
+ CBNQTarget msg
+⍝ DemoNQQueue: F2.TARGET's callback
+ 'F1.QUEUED'eWS'Caption'('Target callback: ',⍕msg)
