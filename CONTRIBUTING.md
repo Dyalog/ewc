@@ -149,15 +149,19 @@ So a **runtime-settable, live-readable** property needs three edits: `Supported.
 
 ## Documentation
 
-`docs/ObjectRef/*.md` and the `mkdocs.yml` nav are **generated** from the class files by
-`EWC.Doc.Make` (`EWC/Doc/`). **Never hand-edit them** — your changes will be overwritten.
+`docs/ObjectRef/*.md` and the `Supported Features` section of the `mkdocs.yml` nav are
+**generated** from the class files by `EWC.Doc.Make` (`EWC/Doc/`). **Never hand-edit them**
+— your changes will be overwritten. The rest of the nav is hand-maintained.
 
+- `yarn docs` serves the User Guide at <http://127.0.0.1:8000> with live reload. It needs
+  [uv](https://docs.astral.sh/uv/); without it, `pip install mkdocs mkdocs-material` then
+  `mkdocs serve`.
 - To change a reference page, change the class's `Supported.apla` /
   `SupportedEvents.apla` / `Limitations.apla` and regenerate.
 - Regenerate locally with `]Link.Create #.EWC <repo>/EWC` then `#.EWC.Doc.Make`, or run
   the **Update Docs** action, which regenerates in a container and opens a PR.
 - Hand-authored pages (`README.md`, `docs/index.md`, `docs/Usage/*`,
-  `docs/Discussion/*`) are edited normally.
+  `docs/Extending/*`, `docs/Discussion/*`) are edited normally.
 - Publishing is the **Deploy Docs** action (`mike`, under the `latest` alias). It fires
   on human pushes touching `docs/**`; after merging a bot-authored docs PR you must run
   it manually — a `GITHUB_TOKEN` merge doesn't trigger downstream workflows.
