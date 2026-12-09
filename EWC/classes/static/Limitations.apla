@@ -1,4 +1,0 @@
-(
-    '`Style` (`BlackFrame`, `GreyRect`, ...) is not implemented; use `EdgeStyle`'
-    'and `BCol` instead.'
-)
