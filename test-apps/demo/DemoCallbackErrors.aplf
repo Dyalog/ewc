@@ -9,13 +9,19 @@
 ⍝ native ⎕DQ; "EWC" opens a nested eDQ whose buttons' callbacks fail the same
 ⍝ way. Both callers localise the same ⎕TRAP, whose action (CBErrRec) reports in
 ⍝ F1.OUT what it sees: ⎕DMX, ⎕DM, how far above the DQ caller it ran, and in
-⍝ which function. The two must match.
+⍝ which function. The two must match. The 1 ⎕NQ cases do the same with the
+⍝ callback run by 1 ⎕NQ / 1 eNQ instead of by ⎕DQ / eDQ.
  EWC.CONNECTED←connected
 
  F←'F1'
- F eWC'Form' 'Callback Errors'(50 50)(120 460)('Coord' 'Pixel')
+ F eWC'Form' 'Callback Errors'(50 50)(184 460)('Coord' 'Pixel')
  (F,'.NATTOP')eWC'Button' 'Native: ⎕SIGNAL in callback'(12 12)(24 215)('Event' 'Select' 'CBErrNative')
  (F,'.NATDEEP')eWC'Button' 'Native: error deeper down'(12 233)(24 215)('Event' 'Select' 'CBErrNative')
  (F,'.NESTED')eWC'Button' 'EWC: open a nested eDQ'(44 12)(24 215)('Event' 'Select' 'CBErrEwc')
  (F,'.CLEAR')eWC'Button' 'Clear'(44 233)(24 215)('Event' 'Select' 'CBErrClear')
- (F,'.OUT')eWC'Label' 'Click a button'(84 12)(22 436)
+ (F,'.NQNATTOP')eWC'Button' 'Native 1 ⎕NQ: ⎕SIGNAL'(76 12)(24 215)('Event' 'Select' 'CBErrNqNative')
+ (F,'.NQNATDEEP')eWC'Button' 'Native 1 ⎕NQ: deeper down'(76 233)(24 215)('Event' 'Select' 'CBErrNqNative')
+ (F,'.NQEWCTOP')eWC'Button' 'EWC 1 eNQ: ⎕SIGNAL'(108 12)(24 215)('Event' 'Select' 'CBErrNqEwc')
+ (F,'.NQEWCDEEP')eWC'Button' 'EWC 1 eNQ: deeper down'(108 233)(24 215)('Event' 'Select' 'CBErrNqEwc')
+ (F,'.NQTARGET')eWC'Button' ''(0 0)(0 0)('Visible' 0) ⍝ CBErrNqEwc gives it the failing callback
+ (F,'.OUT')eWC'Label' 'Click a button'(148 12)(22 436)

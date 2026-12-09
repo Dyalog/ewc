@@ -1,0 +1,7 @@
+ CBErrNqEwc msg;⎕TRAP;errT;errCaller;errMode;errCase
+⍝ DemoCallbackErrors: 1 eNQ runs an EWC Button's failing callback, under the application's ⎕TRAP
+ errMode errCaller errCase←'ewc' 'CBErrNqEwc' '?'
+ 'F1.NQTARGET'eWS'Event' 'Select'((1+'DEEP'≡¯4↑⊃msg)⊃'CBErrTop' 'CBErrDeep')
+ ⎕TRAP←0 'E'((⍕⎕THIS),'.CBErrRec ⋄ →0')
+ errT←⍴⎕LC
+ {}1 eNQ'F1.NQTARGET' 'Select'

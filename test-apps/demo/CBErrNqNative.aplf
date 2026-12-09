@@ -1,0 +1,7 @@
+ CBErrNqNative msg;⎕TRAP;errT;errCaller;errMode;errCase
+⍝ DemoCallbackErrors: 1 ⎕NQ runs a native Timer's failing callback, under the application's ⎕TRAP
+ errMode errCaller errCase←'native' 'CBErrNqNative' '?'
+ 'ERRTIMER'⎕WC'Timer'('Interval' 3600000)('Event' 'Timer'((1+'DEEP'≡¯4↑⊃msg)⊃'CBErrTop' 'CBErrDeep'))
+ ⎕TRAP←0 'E'((⍕⎕THIS),'.CBErrRec ⋄ ',(⍕⎕THIS),'.⎕EX''ERRTIMER'' ⋄ →0')
+ errT←⍴⎕LC
+ {}1 ⎕NQ'ERRTIMER' 'Timer'

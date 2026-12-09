@@ -1,4 +1,4 @@
- {R}←{Mode}∆NQ Event;caller;NQ;nq;msg;z;⎕TRAP;ID;conn;name;tkn;type;class;objref;event;i;fn;ok;hr;hdr;posn;size;methods;method;immediate;f;j;m;t;menu;e;nsname;Name;given;names
+ {R}←{Mode}∆NQ Event;caller;NQ;nq;msg;z;⎕TRAP;ID;conn;name;tkn;type;class;objref;event;i;fn;ok;hr;hdr;posn;size;methods;method;immediate;j;m;t;menu;e;nsname;Name;given;names
 ⍝ Modes:
 ⍝ 0: Add to event queue (default). Result = ''.
 ⍝ 1: Invoke callback function immediately. Enqueue result if relevant. Result = Event (possibly modified).
@@ -56,11 +56,8 @@
          fn←⊃e←,⊆(((1+m)⊃i j),2)⊃event
          :If isChar fn
          :AndIf 3=caller.⎕NC fn
-             :Trap 85
-                 f←(⍕caller),'.',fn
-                 'N' Log 'Invoking ',f
-                 ok←0(85⌶)((2=≢e)/'(2⊃e)'),f,'(1↑caller removeCaller ⊃Event),(⊂given),2↓Event'
-             :EndTrap
+             'N' Log 'Invoking ',(⍕caller),'.',fn
+             ok←execUserCode e caller((1↑caller removeCaller ⊃Event),(⊂given),2↓Event) ⍝ EWC's frames hidden, so errors reach the caller's ⎕TRAP
          :EndIf
      :EndIf
 
