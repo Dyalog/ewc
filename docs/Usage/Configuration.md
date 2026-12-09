@@ -66,7 +66,14 @@ text was written, FontMap was a 2-column matrix containing the following fonts:
 |Times New Roman | Noto Sans            |
 |Courier New     | Nimbus Mono          | 
 
-You can set
+You can set `EWC.FONTMAP` to your own 2-column matrix before calling `EWC.Init`.
+
+## PRIMARYFIRSTFORM
+
+In Browser and Multi modes, only a Form created with `('Primary' 1)` is rendered as
+the base window; other Forms float above it. `⎕WC` has no `Primary` property, so an
+existing application cannot ask for this. Set `EWC.PRIMARYFIRSTFORM←1` before
+`EWC.Init` to treat the first Form an application creates as Primary. Defaults to 0.
 
 ## LOGMODES
 

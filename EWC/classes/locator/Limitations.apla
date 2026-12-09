@@ -1,0 +1,5 @@
+(
+    'Browsers cannot move the pointer, so `⎕NQ obj 3 y x` sets where the outline'
+    'starts rather than moving the cursor there.'
+    '`Sizeable`, `Step` and `LStyle` are not implemented.'
+)

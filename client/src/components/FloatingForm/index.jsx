@@ -5,20 +5,11 @@ import "./FloatingForm.css";
 
 // A non-primary Form, in Browser/Multi mode, rendered as a window over the
 // primary: titlebar (its Caption), a close box, and drag. Desktop mode never
-// mounts this — there the form is a real OS window, as before — so App.jsx
-// gates it on !isDesktop.
-//
-// Close sends the Close event (33), whose default action on the server
-// expunges the form. That is the ONLY way out of a window with no in-app close
-// of its own: Arachnid's Help form, for one, has no Quit item and relies
-// entirely on the OS titlebar box natively.
+// mounts this — the form is a real OS window.
 const FloatingForm = ({ data, zIndex, isTop }) => {
   const { socket } = useAppData();
   const { Caption, Posn, Size } = data?.Properties || {};
 
-  // Honour Posn if the application set one; otherwise centre it, so a window
-  // that gave no Posn (Arachnid's Show Stack and Help both do) does not pile
-  // up at the top-left corner.
   const [pos, setPos] = useState(() => {
     if (Array.isArray(Posn) && (Posn[0] || Posn[1])) return [Posn[0], Posn[1]];
     const h = Array.isArray(Size) ? Size[0] : 200;

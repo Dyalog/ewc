@@ -1,8 +1,20 @@
- {R}←∆DQ names;⎕TRAP;caller;class;type;HR;timers;event;done;interrupt;tkn;m;i;types;z;modal;ID;conn;e;n;id;obs;pre;TIMERNAME;TIMERACTIVE;timer;OLDTIMER;level
+ {R}←∆DQ names;⎕TRAP;caller;class;type;HR;timers;event;done;interrupt;tkn;m;i;types;z;modal;ID;conn;e;n;id;obs;pre;TIMERNAME;TIMERACTIVE;timer;OLDTIMER;level;tid
  ⎕TRAP←0 'S'
 
  caller←findCaller
- TIMERNAME←'TIMER',⍕level←1⌈+/⎕SI∊⊂'∆DQ' ⍝ Add a new timer for each DQ level
+
+ ⍝ Nesting depth per thread. Not from ⎕SI: callbacks run with EWC frames hidden, so the outer ∆DQ is invisible
+ tid←⎕TID
+ :If 2≠caller._EWC.⎕NC'DQTIDS'
+     caller._EWC.(DQTIDS DQDEPTHS)←⍬ ⍬
+ :EndIf
+ i←caller._EWC.DQTIDS⍳tid
+ :If i>≢caller._EWC.DQTIDS
+     caller._EWC.DQTIDS,←tid
+     caller._EWC.DQDEPTHS,←0
+ :EndIf
+ level←caller._EWC.DQDEPTHS[i]←1+i⊃caller._EWC.DQDEPTHS
+ TIMERNAME←'TIMER',⍕level ⍝ A queue of its own for each nesting level
  OLDTIMER←caller._EWC.TIMERACTIVE
 
  names←,⊆names
@@ -58,6 +70,7 @@
      z←⊢/R
      :If 9=⎕NC'z.Event'
          R←z.Event.((ID EventName),{6::⍵ ⋄ Info}⍬) ⍝ /// Need a proper queue
+         R[2]←⊂({9=⍵.⎕NC'_EWC_GUI_NS':⍵._EWC_GUI_NS ⋄ ⍵}caller)eventAsRegistered R[1 2]
      :Else
          ∘∘∘
      :EndIf ⍝ Else return R as is
@@ -72,6 +85,7 @@
  'INTERRUPT'⎕SIGNAL interrupt/999
 
  caller._EWC.TIMERACTIVE←OLDTIMER
+ caller._EWC.DQDEPTHS[i]←level-1
  :If level>1 ⍝ More that one level of DQ
      ⎕EX ⊃obs
  :EndIf

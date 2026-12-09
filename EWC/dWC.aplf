@@ -1,4 +1,4 @@
- {R}←Name ∆WC Props;p;m;WC;msg;length;m2;m3;z;type;class;ref;propnames;temp;proplist;expr;caller;deprecatedprops;props;pn;f;tn;i;ns;⎕TRAP;depth;valid;values;lcp;pi;ix;PropList;allprops;AllProps;n;cp;v;conn;folder;form;WS;hr;modal;fullname;top;nsname;REF;wtype
+ {R}←Name ∆WC Props;rawvalues;domvalues;p;m;WC;msg;length;m2;m3;z;type;class;ref;propnames;temp;proplist;expr;caller;deprecatedprops;props;pn;f;tn;i;ns;⎕TRAP;depth;valid;values;lcp;pi;ix;PropList;allprops;AllProps;n;cp;v;conn;folder;form;WS;hr;modal;fullname;top;nsname;REF;wtype
  ⎕TRAP←0 'S'
  R←⍬
  deprecatedprops←,⊂'3D' ⍝ No longer appear in PropList
@@ -18,6 +18,17 @@
      →0⊣R←nsname caller.⎕WC Props
  :EndIf
 
+ ⍝ ⎕WC has no Primary property, so PRIMARYFIRSTFORM lets a legacy app's first Form be the base window
+ :If type≡'form'
+ :AndIf PRIMARYFIRSTFORM
+ :AndIf ~(⊂'primary')∊propnames
+ :AndIf ~caller hasForm ⍬
+     Props,←⊂'Primary' 1
+     length←≢¨Props
+     depth←|≡¨Props
+     propnames←⎕C(depth>1)/¨⊃¨Props
+ :EndIf
+
  class←findClass type
  :If ⎕NULL≡class
      :If 0≠≢msg←'class' Unsupported Name '' wtype
@@ -33,6 +44,7 @@
      caller injectPlugin class.PluginName Name
  :EndIf
 
+ propnames←class.PropList resolveAliases propnames ⍝ Bitmap->Picture, Font->FontObj, ...
  proplist←⎕C PropList←class.PropList
  valid←(lcp←⎕C propnames)∊allprops←⎕C AllProps←PropList,objProps,deprecatedprops
  values←valid↓¨Props
@@ -45,9 +57,19 @@
  propnames[ix]←AllProps[allprops⍳lcp[ix]] ⍝ Properly cased names
  valid[ix]←1
 
+ ⍝ Drop deprecated properties: '3D' is not a valid name for the assignment below
+ :If ∨/m←(⎕C propnames)∊⎕C deprecatedprops
+     (values propnames valid)←(~m)∘/¨values propnames valid
+ :EndIf
+
  m←(propnames∊⊂'Event')∨{⌽(⍳≢⍵)=⍵⍳⍵}⌽propnames ⍝ Last occurrence of each name (except for Event)
  (values propnames)←m∘/¨values propnames
+ rawvalues←values                              ⍝ what ⎕WC was actually given
  values←propnames(type fixUpProps)values       ⍝ Regularise things for the poor JS code
+ (propnames values)←type resolveBits propnames values ⍝ Bits+CMap -> CBits for the canvas
+ :If type≡'msgbox'
+     (propnames values)←resolveMsgBoxBtns propnames values ⍝ Style implies the buttons
+ :EndIf
 
  WC←⎕NS''
  WC.WC←⎕NS''
@@ -87,7 +109,12 @@
          msg ⎕SIGNAL 11
      :EndIf
      m←~PropList∊propnames
-     v←values,m/class.Defaults
+     ⍝ ⎕WG returns what ⎕WC was given; fixUpProps' nested shapes are for the client only
+     ⍝ Indexed, not masked: values may have grown since rawvalues was taken
+     domvalues←values
+     ix←⍸propnames∊'Points' 'Radius' 'Size'
+     domvalues[ix]←rawvalues[ix]
+     v←domvalues,m/class.Defaults
      expr←'.(_EWC_Name ',(⍕propnames,m/PropList),')←(⊂Name),v'
      REF←⍎fullname←(⍕caller),'.',nsname
      ⍎'REF',expr ⍝ Set properties in the "server-side DOM"
@@ -156,6 +183,12 @@
  :If (⊂WC.WC.ID)∊⊆1⊃BREAK
      ⎕←'BREAK on WC of ',WC.WC.ID
      ∘∘∘
+ :EndIf
+
+ ⍝ Creation order for ∆WN (⎕NL sorts). Kept here, not on the object, to avoid dotting into proxies
+ :If 2=⎕NC'fullname'   ⍝ only set on the non-USEWIN32 path
+     WCORDER←(WCORDER≢¨⊂fullname)/WCORDER
+     WCORDER,←⊂fullname
  :EndIf
 
  'D' Log '*** CREATE ',WC.WC.Properties.Type,' ',WC.WC.ID,' at ',⍕3↑showCallStack

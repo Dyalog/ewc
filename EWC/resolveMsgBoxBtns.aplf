@@ -1,0 +1,12 @@
+ (names values)←resolveMsgBoxBtns(names values);lc;style
+⍝ Default a MsgBox's Btns from its Style, as ⎕WC does (Query: Yes No; Warn/Error: OK Cancel)
+ lc←⎕C names
+ :If (⊂'btns')∊lc ⋄ →0 ⋄ :EndIf
+ :If ~(⊂'style')∊lc ⋄ →0 ⋄ :EndIf
+ style←⎕C(lc⍳⊂'style')⊃values
+ :Select style
+ :Case 'query'
+     names,←⊂'Btns' ⋄ values,←⊂'Yes' 'No'
+ :CaseList 'warn' 'error'
+     names,←⊂'Btns' ⋄ values,←⊂'OK' 'Cancel'
+ :EndSelect

@@ -1,0 +1,17 @@
+ (names values)←type resolveBits(names values);lc;bits;cmap;hi
+⍝ Bitmap/Icon Bits+CMap → CBits for the client. Bits and CMap are kept for ⎕WG
+ :If ~(⊂type)∊'bitmap' 'icon' ⋄ →0 ⋄ :EndIf
+ lc←⎕C names
+ :If (⊂'cbits')∊lc ⋄ →0 ⋄ :EndIf                  ⍝ caller supplied CBits itself
+ :If ~((⊂'bits')∊lc)∧(⊂'cmap')∊lc ⋄ →0 ⋄ :EndIf
+ bits←(lc⍳⊂'bits')⊃values
+ cmap←(lc⍳⊂'cmap')⊃values
+ :If (2≠≢⍴bits)∨(2≠≢⍴cmap)∨3≠¯1↑⍴cmap ⋄ →0 ⋄ :EndIf
+ :If 0∊⍴bits ⋄ →0 ⋄ :EndIf
+ :If (≢cmap)≤hi←⌈/,bits                           ⍝ index past the end of the palette
+     Warning'Bitmap Bits index ',(⍕hi),' exceeds the ',(⍕≢cmap),'-entry CMap'
+     →0
+ :EndIf
+⍝ Bits index CMap from 0 regardless of ⎕IO
+ names,←⊂'CBits'
+ values,←⊂+/cmap[⎕IO+bits;]×⍤1⊢65536 256 1

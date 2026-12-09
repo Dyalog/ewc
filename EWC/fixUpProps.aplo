@@ -47,9 +47,14 @@
          (ix⊃values)←apexChartSeries ix⊃values
 
      :Case 'Picture'
-         (ix⊃values)←2↑(,⊆ix⊃values),3 ⍝ Default to Center
+         val←,⊆ix⊃values
+         :If (type≡'image')∧(1<≢val)∧∧/isChar¨val
+             (ix⊃values)←val      ⍝ one picture per point
+         :Else
+             (ix⊃values)←2↑val,3  ⍝ (name style), style defaulting to Centre
+         :EndIf
          n←≢c←(⍕caller),'.'
-         (ix 1⊃values)←{(n×c≡n↑⍵)↓⍵}ix 1⊃values
+         (ix⊃values)←{isChar ⍵:(n×c≡n↑⍵)↓⍵ ⋄ ⍵}¨ix⊃values
      :Case 'Values'
          :If 1∊m←(10|⎕DR¨v←ix⊃values)∊1 3 5 7 9 ⍝ Numeric?
          :AndIf 1∊m←m∧(,1)∘≡¨⍴¨v

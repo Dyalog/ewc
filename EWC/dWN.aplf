@@ -1,4 +1,4 @@
-r←{X} ∆WN Y;⎕TRAP;caller;z;t
+r←{X} ∆WN Y;⎕TRAP;caller;z;t;seq
 caller←findCaller
 
 :If Y∧.=' '
@@ -10,10 +10,15 @@ caller←findCaller
     Y←caller.⍎Y
 :EndIf
 
-:If 0≠≢r←Y.⎕NL -9
-:AndIf 0≠≢r←(2=⌊Y.⎕NC r,¨⊂'.Type')/r
-:AndIf 2=⎕NC 'X'
-   t←,⊆⍎⍕((⊂(⍕Y),'.'),¨r),¨⊂'.Type'
-   r←(t∊⊆X)/r
+⍝ (⊢Y). inline, not Y. or a named ref: a dotted access on a 700⌶ proxy fails in DIRECT mode
+:If 0≠≢r←(⊢Y).⎕NL -9
+:AndIf 0≠≢r←(2=⌊(⊢Y).⎕NC r,¨⊂'.Type')/r
+    ⍝ Creation order, as ⎕WN; unregistered names sort last
+    seq←WCORDER⍳((⍕Y),'.')∘,¨r
+    r←r[⍋seq]
+    :If 2=⎕NC 'X'
+        t←,⊆(⊢Y).⍎⍕r,¨⊂'.Type'
+        r←(t∊⊆X)/r
+    :EndIf
 :EndIf
 r←((⍕Y),'.')∘,¨r

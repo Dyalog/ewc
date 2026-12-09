@@ -1,0 +1,7 @@
+ r←eventNameOf event
+⍝ Event name for an event number; anything else is returned unchanged
+ r←event
+ :If ~isChar event
+ :AndIf (≢EVENTNUMS)≥EVENTNUMS⍳event
+     r←(EVENTNUMS⍳event)⊃EVENTNAMES
+ :EndIf

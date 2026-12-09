@@ -11,5 +11,7 @@
  'CSS'
  'SysMenu'
  'FontObj'
+ 'IconObj'
  'AutoConf'
+ 'Primary'
 )

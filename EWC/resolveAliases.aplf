@@ -1,0 +1,15 @@
+ names←PropList resolveAliases names;lc;lcpl;i;n;obj
+⍝ Map legacy ⎕WC property names that ⎕WC still honours: Bitmap→Picture, Xxx→XxxObj
+⍝ Only when the class lacks the bare name (Form has both Hint and HintObj)
+ lcpl←⎕C PropList
+ :For i :In ⍳≢names
+     lc←⎕C n←i⊃names
+     :If (⊂lc)∊lcpl
+         :Continue                    ⍝ already a property of this class
+     :EndIf
+     :If (lc≡'bitmap')∧(⊂'picture')∊lcpl
+         (i⊃names)←(lcpl⍳⊂'picture')⊃PropList
+     :ElseIf (⊂obj←lc,'obj')∊lcpl
+         (i⊃names)←(lcpl⍳⊂obj)⊃PropList
+     :EndIf
+ :EndFor
