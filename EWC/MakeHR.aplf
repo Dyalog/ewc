@@ -39,5 +39,6 @@ err←(~ok)/'HTMLRenderer was directed to ',url,' but client did not connect'
 
 ns.HR.Caption←ns.Caption,(~modal∨v)/' [Invisible]'
 
-ns.HR.ExecuteJavaScript 'document.body.style.overflow = "hidden"'
+⍝ The client hides the page's scrollbars itself in Desktop mode (App.jsx):
+⍝ ExecuteJavaScript has no effect on Dyalog 22.0
 'ns.HR._EWC' ⎕NS home._EWC ⍝ Give HR it's own copy
