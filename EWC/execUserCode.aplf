@@ -10,7 +10,9 @@
  niladic←exec←'⍎'=1↑expr
  fn←exec↓(-async)↓expr
  :If ~(⊂'∆DQ')∊⎕SI ⍝ Switching to calling space won't automatically put us in the right namespace
-     fn←(⍕ns),'.',(exec/'('),fn,exec/')'
+     :If exec ⋄ fn←(⍕ns),'⍎''',((1+fn='''')/fn),'''' ⍝ Not ns.(…), which needs the expression to have a result
+     :Else ⋄ fn←(⍕ns),'.',fn
+     :EndIf
  :EndIf
 
  res←⍬
@@ -67,3 +69,4 @@
         :EndIf
     :EndTrap
  :EndIf
+ :If exec ⋄ res←⍬ ⋄ :EndIf ⍝ As ⎕WC: a ⍎ action's result never inhibits the event
