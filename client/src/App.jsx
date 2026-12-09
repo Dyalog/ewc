@@ -1658,9 +1658,23 @@ const App = () => {
                 Info,
               });
             } else if (Event == "Select") {
+              // The click's own Select, if the component sends one, is the
+              // event's single report: dropped when NoCallback, never doubled.
               const element = document.getElementById(nqEvent.ID);
-              if (element) element.click();
-              nqCallback({
+              let clickSelected = false;
+              const send = webSocket.send;
+              webSocket.send = (msg) => {
+                const ev = typeof msg === "string" && msg.startsWith('{"Event"') ? JSON.parse(msg).Event : null;
+                if (ev?.EventName !== "Select" || ev?.ID !== ID) return send.call(webSocket, msg);
+                clickSelected = true;
+                if (NoCallback === 0) send.call(webSocket, msg);
+              };
+              try {
+                if (element) element.click();
+              } finally {
+                webSocket.send = send;
+              }
+              if (!clickSelected) nqCallback({
                 EventName: "Select",
                 ID: ID,
               });
