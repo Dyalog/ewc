@@ -1846,6 +1846,14 @@ const App = () => {
     return () => types.forEach((t) => window.removeEventListener(t, block, true));
   }, []);
 
+  // In Desktop mode each Form is its own HTMLRenderer, sized to the Form, so
+  // the page must never scroll: the Form's 1px border alone would otherwise
+  // raise both scrollbars. This used to be set from APL with
+  // HR.ExecuteJavaScript, which has no effect on Dyalog 22.0.
+  useEffect(() => {
+    if (isDesktopMode) document.body.style.overflow = "hidden";
+  }, [isDesktopMode]);
+
   const handleMsgBoxClose = (button, ID) => {
     // console.log(`Button pressed: ${button}`);
     setMessageBoxData(null);
