@@ -1,0 +1,9 @@
+ CBDQGapTrap msg;⎕TRAP
+⍝ DemoDQGap: an error in F5's callback cuts back through eDQ F5 to the ⎕TRAP here
+ 'F5'eWC'Form' 'Fail'(120 50)(48 460)('Coord' 'Pixel')
+ 'F5.FAIL'eWC'Button' 'Fail'(12 12)(24 140)('Event' 'Select' 'CBDQGapFail')
+ ⎕TRAP←0 'C' '→TRAPPED'
+ {}eDQ'F5'
+ →0
+TRAPPED:eEX'F5'
+ 'F1.OUT'eWS'Caption' 'trapped'
