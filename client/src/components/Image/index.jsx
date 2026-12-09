@@ -49,14 +49,6 @@ const Image = ({ data }) => {
         // from the parent, so each image was displaced by the accumulated
         // width of the ones before it: point 58px apart plus a 54px card
         // rendered 112px apart.
-        //
-        // Visible in Arachnid's Show Stack, where DISPCARDS lays a row out at
-        // `PTS×CardWidth` and sizes the window to fit exactly four of them —
-        // so at double spacing the window showed two cards and clipped the
-        // rest.
-        // Order is the point of this. setStyle's output is EWC's own DERIVED
-        // default and must not beat the Points; customStyles is the CSS the
-        // application asked for explicitly and must beat everything.
         const positionStyle = {
           pointerEvents: 'auto',
           ...style,

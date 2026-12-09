@@ -85,9 +85,6 @@ const DropDown = ({ title, data, style, customStyles, parentData }) => {
             );
           }
 
-          // Active 0 is how applications grey out a command (Arachnid disables
-          // Undo/Redo/Deal Row this way), so it must both look and behave
-          // disabled.
           const active = itemProps?.Active !== 0;
           return (
             <div

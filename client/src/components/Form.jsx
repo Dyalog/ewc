@@ -39,22 +39,15 @@ const Form = ({ data }) => {
     Caption,
   } = data?.Properties;
 
-  // A ⎕WC Form's Caption is its window title. In Desktop mode the
-  // HTMLRenderer window shows it; in a browser there is no window chrome, so
-  // it belongs in the tab. Applications keep state there — Arachnid's TITLE
-  // rewrites it on every deal ("APL Arachnid : Deal 2 of 5") — and without
-  // this the user never sees any of it.
+  // A ⎕WC Form's Caption is its window title.
   useEffect(() => {
     if (typeof Caption === 'string' && Caption.length) {
       document.title = Caption;
     }
   }, [Caption]);
-
-//   console.log("Dtaa is as",data,Posn);
   
   const styles = parseFlexStyles(CSS);
 
-//   console.log("form after parsing", { styles, CSS, Flex });
   const updatedData = excludeKeys(data);
   const ImageData = findCurrentData(Picture && Picture[0]);
 
@@ -111,10 +104,6 @@ const Form = ({ data }) => {
   // the form, so without this the content area is Size minus the menu — the
   // application's own layout arithmetic then overflows, and children positioned
   // against the bottom of the form fall off it.
-  //
-  // Arachnid makes this visible: SET_TABLE sizes its ten Static panels to the
-  // full form height, so they hung 25px past the bottom edge onto the page
-  // background.
   const MENUBAR_HEIGHT = 25;
   const hasMenuBar = Object.keys(updatedData).some(
     (key) => updatedData[key]?.Properties?.Type === "MenuBar"

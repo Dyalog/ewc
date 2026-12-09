@@ -1,7 +1,5 @@
 # Releases
 
-## [Unreleased]
-
 ## [v0.6.1] - 2026-09-22
 
 ### Caution
