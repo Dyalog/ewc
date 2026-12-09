@@ -1,0 +1,3 @@
+ CBNQQueue msg
+⍝ DemoNQQueue: queue a Select event on F2.TARGET
+ eNQ'F2.TARGET' 'Select'
