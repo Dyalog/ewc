@@ -417,7 +417,7 @@ export const getObjectById = (jsonData, targetId) => {
 // dataRef tree is keyed by these path segments (see locateParentByPath
 // in handleData), so this avoids whole-tree traversal.
 export const findByIdPath = (root, id) => {
-  if (!id || !root) return null;
+  if (typeof id !== 'string' || !id || !root) return null;
   const parts = id.split('.');
   let node = root;
   for (const key of parts) {
@@ -426,6 +426,16 @@ export const findByIdPath = (root, id) => {
   }
   if (!node || !node.ID || !node.Properties) return null;
   return node;
+};
+
+// ⎕WC's FontObj may be an inline font specification rather than the name of a
+// Font object: ('Arial' 20 0 0 0 700) is PName Size Fixed Italic Underline
+// Weight, as native reports it back. Give it the shape of a Font object so
+// getFontStyles treats both alike.
+export const fontFromSpec = (spec) => {
+  if (!Array.isArray(spec)) return null;
+  const [PName, Size, Fixed, Italic, Underline, Weight] = spec;
+  return { ID: null, Properties: { Type: 'Font', PName, Size, Fixed, Italic, Underline, Weight } };
 };
 
 export function flattenJsonToArray(obj) {

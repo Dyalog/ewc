@@ -1,6 +1,6 @@
 import { AppDataContext } from '../context';
 import { useContext } from 'react';
-import { findByIdPath } from './../utils/index';
+import { findByIdPath, fontFromSpec } from './../utils/index';
 import { parentId } from "../utils";
 
 // Generate a single windowId for this app instance
@@ -21,6 +21,8 @@ const useAppData = () => {
   
   const findCurrentData = (ID) => {
     if (!ID) return null;
+    // An inline font specification given as FontObj, not an object's ID
+    if (Array.isArray(ID)) return fontFromSpec(ID);
     return findByIdPath(dataRef.current, ID);
   };
 

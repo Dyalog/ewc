@@ -49,3 +49,8 @@
  'F1.LBL'eWC'Label' 'Without subform:' ('Posn' 900 40)('Size' 30 200)('FontObj' 'F1.FNT2004')
  'F1.BT'eWC'Button' 'A button' ('Posn' 950 40)('Size' 30 200)('FontObj' 'F1.FNT2004')
  'F1.ED'eWC'Edit' 'edit' ('Posn' 1000 40)('Size' 30 200)('FontObj' 'F1.FNT2004')
+
+ ⍝ An inline font specification instead of a Font object's name, as native
+ ⍝ allows for both Font and FontObj: PName Size Fixed Italic Underline Weight
+ 'F1.SPEC1'eWC'Label' 'Inline Font spec'('Posn' 1040 40)('Size' 30 300)('Font'('Noto Sans' 20 0 0 0 800))
+ 'F1.SPEC2'eWC'Label' 'Inline FontObj spec'('Posn' 1080 40)('Size' 30 300)('FontObj'('Noto Sans' 16 0 1 0 400))
