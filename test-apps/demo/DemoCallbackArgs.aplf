@@ -4,7 +4,9 @@
 ⍝ extra on the left, whenever fn can take a left argument - dyadic OR
 ⍝ ambivalent ({⍺}fn); a monadic fn gets just the event message, the extra
 ⍝ dropped; a niladic fn gets nothing. Each button reports in F1.OUT what its
-⍝ callback actually received. An async callback (fn&) runs too.
+⍝ callback actually received. An async callback (fn&) runs too. A ⍎ action runs
+⍝ an expression, which need not have a result, and its result never inhibits
+⍝ the event; a callback's 0 does.
 ⍝
 ⍝ Root's events - WinIniChange here, but any of them - pass through eWS/eWG/eNQ
 ⍝ to native ⎕WS/⎕WG/⎕NQ, and must behave as if called from this namespace.
@@ -23,6 +25,9 @@
  (F,'.NIL')eWC'Button' 'Niladic + extra'(76 12)(24 190)('Event' 'Select' 'CBArgsNiladic' 466)
  (F,'.FIRE')eWC'Button' 'Fire WinIniChange'(76 212)(24 190)('Event' 'Select' 'CBArgsFireWinIni')
  (F,'.ASYNC')eWC'Button' 'Async (fn&)'(108 12)(24 190)('Event' 'Select' 'CBArgsAsync&')
+ (F,'.EXEC')eWC'Button' '⍎, no result'(108 212)(24 190)('Event' 'Select' '⍎CBArgsExec')
+ (F,'.EXECZ')eWC'Edit' ''(140 12)(24 190)('Event' 'KeyPress' '⍎CBArgsExecZero')
+ (F,'.ZERO')eWC'Edit' ''(140 212)(24 190)('Event' 'KeyPress' 'CBArgsZero')
  (F,'.OUT')eWC'Label' 'Click a button'(210 12)(22 396)
 
  ⍝ The name bound to Root's WinIniChange, from an 'Event' property value

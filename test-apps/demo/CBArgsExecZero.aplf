@@ -1,0 +1,4 @@
+ r←CBArgsExecZero
+⍝ DemoCallbackArgs: run by a ⍎ action; its 0 does not inhibit the event, as a callback's does
+ 'F1.OUT'eWS'Caption' 'exec: ran, result 0'
+ r←0
