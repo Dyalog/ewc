@@ -1,0 +1,9 @@
+ DemoDQGap connected
+⍝ An event that arrives between two eDQs of a form is processed by the second one
+ EWC.CONNECTED←connected
+ PINGS←0
+
+ 'F1'eWC'Form' 'DQ Gap'(50 50)(110 460)('Coord' 'Pixel')('Primary' 1) ⍝ F3 and F4 float over it
+ 'F1.START'eWC'Button' 'Start'(12 12)(24 215)('Event' 'Select' 'CBDQGap')
+ 'F1.OUT'eWC'Label' 'Click Start'(48 12)(22 436)
+ 'F1.PINGS'eWC'Label' '0'(76 12)(22 436)
