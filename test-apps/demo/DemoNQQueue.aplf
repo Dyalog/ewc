@@ -1,6 +1,7 @@
  DemoNQQueue connected
 ⍝ Events a callback queues with ⎕NQ or eNQ under a nested eDQ are actioned
  EWC.CONNECTED←connected
+ TARGETHITS←0
 
  'F1'eWC'Form' 'NQ Queue'(50 50)(110 460)('Coord' 'Pixel')('Primary' 1) ⍝ F2 floats over it
  'F1.OPEN'eWC'Button' 'Open a nested eDQ'(12 12)(24 215)('Event' 'Select' 'CBNQOpen')

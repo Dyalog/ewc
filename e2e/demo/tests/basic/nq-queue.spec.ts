@@ -30,8 +30,11 @@ test.describe('DemoNQQueue', () => {
     await expect(page.locator('#F1\\.NATIVE')).toHaveText('Timer callback: Timer');
   });
 
-  test('eNQ on an EWC object from a callback runs that object\'s callback', async () => {
+  // Once, as native ⎕NQ: the client must not report the Select twice
+  test('eNQ on an EWC object from a callback runs that object\'s callback, once', async () => {
     await page.locator('#F2\\.QUEUE').click();
-    await expect(page.locator('#F1\\.QUEUED')).toHaveText(/^Target callback: .*F2\.TARGET.*Select/);
+    await expect(page.locator('#F1\\.QUEUED')).toHaveText(/^Target callback 1: .*F2\.TARGET.*Select/);
+    await page.waitForTimeout(500);
+    await expect(page.locator('#F1\\.QUEUED')).toHaveText(/^Target callback 1: /);
   });
 });
