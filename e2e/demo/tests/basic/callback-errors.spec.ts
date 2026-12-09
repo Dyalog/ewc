@@ -43,6 +43,13 @@ test.describe('DemoCallbackErrors', () => {
     await expect(out()).toHaveText(/^ewc /);
   };
 
+  // Run a case whose callback is run by 1 ⎕NQ (native) or 1 eNQ (EWC)
+  const nqCase = async (button: string) => {
+    await clear();
+    await page.locator(`#F1\\.${button}`).click();
+    await expect(out()).toHaveText(/^(native|ewc) /);
+  };
+
   test.beforeAll(async () => {
     const result = await connectAndFindEWCPage(CDP_PORT);
     browser = result.browser;
@@ -74,6 +81,22 @@ test.describe('DemoCallbackErrors', () => {
     await nativeCase('NATDEEP');
     const native = await report();
     await ewcCase('DEEP');
+    expect(await report()).toBe(native);
+  });
+
+  // Regression (#580): 1 eNQ ran the callback under ∆NQ's own ⎕TRAP (0 'S'),
+  // so the error suspended inside EWC and the application's ⎕TRAP never saw it.
+  test('EWC: ⎕SIGNAL in a callback run by 1 eNQ reaches the caller\'s ⎕TRAP, as natively', async () => {
+    await nqCase('NQNATTOP');
+    const native = await report();
+    await nqCase('NQEWCTOP');
+    expect(await report()).toBe(native);
+  });
+
+  test('EWC: an error deeper down in a callback run by 1 eNQ is trapped where it happened, as natively', async () => {
+    await nqCase('NQNATDEEP');
+    const native = await report();
+    await nqCase('NQEWCDEEP');
     expect(await report()).toBe(native);
   });
 });
