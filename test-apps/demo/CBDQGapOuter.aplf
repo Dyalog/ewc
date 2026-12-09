@@ -1,0 +1,8 @@
+ CBDQGapOuter msg
+⍝ DemoDQGap: run the scenario from inside eDQ F5, so its eDQs are nested
+ 'F5'eWC'Form' 'Outer'(120 50)(48 460)('Coord' 'Pixel')
+ 'F5.START'eWC'Button' 'Start'(12 12)(24 140)('Event' 'Select' 'CBDQGap')
+ 'F5.CLOSE'eWC'Button' 'Close'(12 160)(24 140)('Event' 'Select' 1)
+ {}eDQ'F5'
+ eEX'F5'
+ 'F1.OUT'eWS'Caption' 'outer ended'

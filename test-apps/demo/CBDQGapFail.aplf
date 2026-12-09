@@ -1,0 +1,3 @@
+ CBDQGapFail msg
+⍝ DemoDQGap: fail, for CBDQGapTrap's ⎕TRAP
+ ÷0

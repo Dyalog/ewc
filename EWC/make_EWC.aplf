@@ -5,6 +5,7 @@ code.⎕EX'_EWC'
 ns←⍎'_EWC'code.⎕NS'' ⍝ Create Session State namespace
 ns.buffer←''         ⍝ Websocket receive buffer
 ns.TIMERACTIVE←TIMERNAME←'TIMER1'
+ns.PENDING←⍬        ⍝ Events enqueued and not yet processed
 :If MODE≠2
     make_EWC_TIMER ns ⍝ In MULTI mode, DQ must create the TIMER
 :EndIf
