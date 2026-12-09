@@ -1,3 +1,4 @@
 enQueue (event code);timer
 'N' Log 'NQ of of ',(⎕JSON event),' to ',⍕timer←code._EWC⍎'⍎TIMERACTIVE'
+code._EWC.PENDING,←⊂event ⍝ So an eDQ started after this, at another level, can still process it
 ⎕NQ timer 1001 event
