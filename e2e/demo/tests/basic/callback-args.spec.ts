@@ -66,6 +66,28 @@ test.describe('DemoCallbackArgs', () => {
     await expect(out()).toHaveText('async: ≢⍵=2 event=Select');
   });
 
+  // Regression (#593): a ⍎ action's expression need not have a result
+  test('⍎ action runs an expression that has no result', async () => {
+    await page.locator('#F1\\.EXEC').click();
+    await expect(out()).toHaveText('exec: ran, no result');
+  });
+
+  // Native ⎕WC: default processing happens whatever a ⍎ expression gives, so
+  // the key is typed; a KeyPress callback giving 0 vetoes it
+  test('⍎ action giving 0 does not inhibit the event', async () => {
+    const edit = page.locator('#F1\\.EXECZ');
+    await edit.press('a');
+    await expect(out()).toHaveText('exec: ran, result 0');
+    await expect(edit).toHaveValue('a');
+  });
+
+  test('callback giving 0 inhibits the event', async () => {
+    const edit = page.locator('#F1\\.ZERO');
+    await edit.press('a');
+    await expect(out()).toHaveText('callback: result 0');
+    await expect(edit).toHaveValue('');
+  });
+
   // Native '.'⎕WG'Event' names the callback relative to where it runs, so from
   // the app's namespace it is plain CBArgsWinIni - via ⎕WG and eWG alike.
   test('Root WinIniChange bound via eWS resolves in the app, not #.EWC', async () => {
