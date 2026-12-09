@@ -1,4 +1,4 @@
-import { getObjectById } from '../utils';
+import { getObjectById, fontFromSpec } from '../utils';
 import { pluginEntry, pluginContext } from '../pluginHost';
 
 import Form from './Form';
@@ -172,7 +172,10 @@ const SelectComponent = ({
   }
 
   if (data?.Properties?.Type == 'Text') {
-    const font = JSON.parse(getObjectById(dataRef?.current, data?.Properties?.FontObj));
+    const FontObj = data?.Properties?.FontObj;
+    const font = Array.isArray(FontObj)
+      ? fontFromSpec(FontObj)
+      : JSON.parse(getObjectById(dataRef?.current, FontObj));
 
     return <Text data={data} fontProperties={font?.Properties} />;
   }
