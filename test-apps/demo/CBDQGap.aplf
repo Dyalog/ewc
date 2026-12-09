@@ -1,0 +1,20 @@
+ CBDQGap msg;r
+⍝ DemoDQGap: leave eDQ F3 to run a sub-form's eDQ, pause, then eDQ F3 again
+ 'F3'eWC'Form' 'Main'(200 50)(48 460)('Coord' 'Pixel')
+ 'F3.PING'eWC'Button' 'Ping'(12 12)(24 140)('Event' 'Select' 'CBDQGapPing')
+ 'F3.SUB'eWC'Button' 'Sub-form'(12 160)(24 140)('Event' 'Select' 1)
+ 'F3.END'eWC'Button' 'End'(12 308)(24 140)('Event' 'Select' 1)
+ :Repeat
+     'F1.OUT'eWS'Caption' 'main'
+     r←eDQ'F3'
+     :If 'END'≡¯3↑⍕⊃r ⋄ :Leave ⋄ :EndIf
+     'F4'eWC'Form' 'Sub'(300 50)(48 460)('Coord' 'Pixel')
+     'F4.OK'eWC'Button' 'OK'(12 12)(24 140)('Event' 'Select' 1)
+     'F1.OUT'eWS'Caption' 'sub'
+     {}eDQ'F4'
+     eEX'F4'
+     'F1.OUT'eWS'Caption' 'gap'
+     ⎕DL 2 ⍝ no eDQ is running: an F3 event sent now waits for the next one
+ :EndRepeat
+ eEX'F3'
+ 'F1.OUT'eWS'Caption' 'ended'

@@ -1,0 +1,4 @@
+ CBDQGapPing msg
+⍝ DemoDQGap: count F3's Ping clicks in F1.PINGS
+ PINGS+←1
+ 'F1.PINGS'eWS'Caption'(⍕PINGS)

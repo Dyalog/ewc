@@ -4,6 +4,7 @@
  'Buttons'
  'CallbackArgs'
  'CallbackErrors'
+ 'DQGap'
  'Combo'
  'EdgeStyle'
  'EditKeyPress'
