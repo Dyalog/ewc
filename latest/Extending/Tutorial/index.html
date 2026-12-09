@@ -1,0 +1,2909 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Architecture/">
+      
+      
+        <link rel="next" href="../../ObjectRef/Classes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon-32.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Building a Plugin - EWC User Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../style/main.css">
+    
+      <link rel="stylesheet" href="../../style/admonition-ucmdhelp.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#building-a-plugin" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EWC User Guide" class="md-header__button md-logo" aria-label="EWC User Guide" data-md-component="logo">
+      
+  <img src="../../img/dyalog-white.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EWC User Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Building a Plugin
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dyalog/ewc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    dyalog/ewc
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EWC User Guide" class="md-nav__button md-logo" aria-label="EWC User Guide" data-md-component="logo">
+      
+  <img src="../../img/dyalog-white.svg" alt="logo">
+
+    </a>
+    EWC User Guide
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dyalog/ewc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    dyalog/ewc
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Discussion/TechDetails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Discussion/Differences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EWC versus ⎕WC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Discussion/Images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Initialisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initialising an EWC session
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending EWC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extending EWC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building a Plugin
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building a Plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-a-box-on-the-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 - a box on the screen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1 - a box on the screen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#register-folder-inject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register, Folder, Inject
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-an-actual-globe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 - an actual globe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-colour-it-with-your-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 - colour it with your data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-events-back-to-apl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 - events back to APL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-live-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 - live updates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-just-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you just learned
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Supported Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/ApexChart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ApexChart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/BitMap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BitMap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Button/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Button
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Circle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/ColorButton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ColorButton
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Combo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/CssStyle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CssStyle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Div/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Div
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Edit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Edit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Ellipse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ellipse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Font/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Font
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Form/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Form
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Group/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Icon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Image
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/ImageList/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ImageList
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Label/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Label
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Link/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Link
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/List/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    List
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/ListView/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ListView
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/MenuBar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MenuBar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/MenuItem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MenuItem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/MsgBox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MsgBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Poly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Rect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Ribbon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ribbon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/RibbonButton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RibbonButton
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/RibbonButtonGroup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RibbonButtonGroup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/RibbonDropDownButton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RibbonDropDownButton
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/RibbonGallery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RibbonGallery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/RibbonGroup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RibbonGroup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/RibbonGroupItem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RibbonGroupItem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/RibbonMenuItem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RibbonMenuItem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Scroll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scroll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Splitter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Splitter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/StatusBar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    StatusBar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/StatusField/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    StatusField
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/SubForm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SubForm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/TabButton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TabButton
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/TabControl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TabControl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Timer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Trackbar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trackbar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/TreeView/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TreeView
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObjectRef/Upload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-a-box-on-the-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 - a box on the screen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1 - a box on the screen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#register-folder-inject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register, Folder, Inject
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-an-actual-globe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 - an actual globe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-colour-it-with-your-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 - colour it with your data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-events-back-to-apl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 - events back to APL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-live-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 - live updates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-just-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you just learned
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="building-a-plugin">Building a Plugin</h1>
+<p>In this tutorial we wrap <a href="https://globe.gl/">globe.gl</a>, a WebGL globe, as an
+EWC class. We do it in five small steps, running the app after every one. By
+the end you will have built this:</p>
+<p><img alt="The Globe plugin running" src="../../img/plugin-tutorial-globe.png" /></p>
+<p>A <code>Globe</code> object shows a spinning 3D choropleth. Your application supplies
+<code>Values</code>, which are pairs of (ISO country code, number). Countries colour
+green to red by value, and clicking one fires an ordinary EWC event back to
+your APL. The finished plugin lives at
+<a href="https://github.com/dyalog-labs/ewc-plugins/tree/main/globe">ewc-plugins/globe</a>,
+so you can diff against it when your version misbehaves.</p>
+<p>You will need a working EWC checkout - see
+<a href="../../Usage/Installation/">Installation</a> - and a browser. That's all. This
+plugin has no build step, because globe.gl ships a single CDN bundle with
+three.js inside it.</p>
+<p>Keep the <a href="../Architecture/">architecture page</a> open in another tab. This page
+tells you what to type; that one tells you what it means.</p>
+<h2 id="step-1-a-box-on-the-screen">Step 1 - a box on the screen</h2>
+<p>Before any globe, let's get the plugin <em>machinery</em> working end to end: a
+class, a component, and proof they found each other. Make this layout:</p>
+<pre><code>globe/
+  APLSource/
+    Register.aplf
+    Inject.aplf
+    Folder.aplf
+    classes/Globe/         ← seven .apla files
+  assets/
+    globe.js
+  app/
+    Start.aplf
+    Initialise.aplf
+</code></pre>
+<h3 id="the-class">The class</h3>
+<p>A class definition is <a href="../Architecture/#defining-a-class">seven variables</a>,
+one file each under <code>classes/Globe/</code>. Start with the smallest class that can
+appear on a form - a type, a position, a size:</p>
+<p><code>ClassName.apla</code>:</p>
+<pre><code class="language-apl">'Globe'
+</code></pre>
+<p><code>PropList.apla</code>. Note that <code>'PropList'</code> must list itself; the
+<a href="../Architecture/#defining-a-class">architecture page</a> explains why:</p>
+<pre><code class="language-apl">(
+ 'Type'
+ 'Posn'
+ 'Size'
+ 'PropList'
+)
+</code></pre>
+<p><code>Defaults.apla</code>, one default per property, same order:</p>
+<pre><code class="language-apl">(
+ 'Globe'
+ 10 10
+ 400 600
+ ('Type' 'Posn' 'Size' 'PropList')
+)
+</code></pre>
+<p><code>Supported.apla</code> is a copy of <code>PropList.apla</code>. The remaining three -
+<code>Dynamic.apla</code>, <code>methodlist.apla</code> and <code>SupportedEvents.apla</code> - are empty for
+now:</p>
+<pre><code class="language-apl">0⌿(
+ ''
+)
+</code></pre>
+<h3 id="register-folder-inject">Register, Folder, Inject</h3>
+<p><code>Register.aplf</code> bundles everything up and hands it to <code>EWC.RegisterPlugin</code>:</p>
+<pre><code class="language-apl"> {r}←Register;plugin;folder
+⍝ Register this plugin with EWC. Safe before or after EWC.Init.
+ folder←Folder
+
+ plugin←⎕NS''
+ plugin.Name←'Globe'
+ plugin.Folder←folder
+ plugin.Resources←'globe'(folder,'/assets')
+ plugin.Classes←classes
+ plugin.Inject←Inject
+
+ r←#.EWC.RegisterPlugin plugin
+</code></pre>
+<p><code>classes</code> is just the <code>classes/</code> folder - Link turns it into a namespace for
+you. <code>Resources</code> tells EWC to serve <code>assets/</code> at <code>/globe/</code>
+(<a href="../Architecture/#serving-static-resources">how that works</a>), which is what
+lets <code>Inject.aplf</code> be a one-line loader:</p>
+<pre><code class="language-apl"> r←Inject
+ r←'import(window.EWC.url(&quot;/globe/globe.js&quot;)).then(m =&gt; m.register(window.EWC))'
+</code></pre>
+<p><code>Folder.aplf</code> finds the package root from where Link loaded it. Copy it
+verbatim from any plugin in
+<a href="https://github.com/dyalog-labs/ewc-plugins">ewc-plugins</a>; it never changes.</p>
+<h3 id="the-component">The component</h3>
+<p>Now the JavaScript half. <code>assets/globe.js</code> is an ES module whose <code>register</code>
+function EWC's loader calls. For step 1, the component is a labelled box:</p>
+<pre><code class="language-js">export function register(EWC) {
+  const React = EWC.React;
+
+  function GlobeChart({ data, ewc }) {
+    const { Posn } = data?.Properties;
+    const styles = ewc.utils.setStyle(data?.Properties);
+
+    return React.createElement(
+      'div',
+      {
+        id: data.ID,
+        style: {
+          position: 'absolute',
+          top: Posn &amp;&amp; Posn[0],
+          left: Posn &amp;&amp; Posn[1],
+          background: 'midnightblue',
+          color: 'white',
+          overflow: 'hidden',
+          ...styles,
+        },
+      },
+      'globe goes here'
+    );
+  }
+
+  EWC.registerComponent('Globe', GlobeChart);
+  return 'ewc-globe: Globe registered';
+}
+</code></pre>
+<p>Three things to notice, because they never change:</p>
+<ul>
+<li>the component is built with <code>EWC.React</code>, the client's own React, never a
+  copy of your own (<a href="../Architecture/#the-client-side">why</a>);</li>
+<li>the object's <code>ID</code> goes on the outermost element;</li>
+<li><code>ewc.utils.setStyle</code> turns <code>Posn</code>/<code>Size</code> into CSS exactly as the built-in
+  classes do.</li>
+</ul>
+<h3 id="the-app">The app</h3>
+<p>The demo app is two functions of ordinary EWC. If <code>Initialise</code> is new to you,
+<a href="../../Usage/Initialisation/">Initialisation</a> explains why the form is built
+there, once per browser connection, rather than in <code>Start</code>:</p>
+<pre><code class="language-apl"> Start mode
+ EWC←#.EWC
+ EWC.PORT←22322
+
+ #.GlobePlugin.Register
+ EWC.Init mode
+</code></pre>
+<pre><code class="language-apl"> Initialise connected
+ EWC.CONNECTED←connected
+
+ 'F1'eWC'Form' 'Globe plugin'(30 30)(660 820)('Coord' 'Pixel')
+
+⍝ Plugin classes nest in core containers like any other
+ 'F1.SF'eWC'SubForm'('Posn' 45 10)('Size' 595 790)
+ 'F1.SF.G'eWC'Globe'('Posn' 10 10)('Size' 570 765)
+
+ {}eDQ'F1'
+</code></pre>
+<p>That <a href="../../ObjectRef/SubForm/">SubForm</a> isn't load-bearing. It is there to
+show that a plugin class is a first-class citizen inside core containers.</p>
+<h3 id="run-it">Run it</h3>
+<pre><code class="language-apl">      ]link.create /path/to/ewc/EWC
+      ]link.create GlobePlugin /path/to/ewc-plugins/globe/APLSource
+      ]link.create GlobeApp    /path/to/ewc-plugins/globe/app
+      GlobeApp.Start 'Browser'
+</code></pre>
+<p>Open <a href="http://localhost:22322/">http://localhost:22322/</a>. <strong>You should see a midnight-blue box saying
+"globe goes here".</strong> Underwhelming, but everything difficult has already
+happened. Look at your session log:</p>
+<pre><code>D:  Registered plugin &quot;Globe&quot;, classes:  Globe
+...
+T:  {&quot;WX&quot;:{&quot;ID&quot;:&quot;F1&quot;,&quot;Info&quot;:[&quot;import(window.EWC.url(\&quot;/globe/globe.js\&quot;))...&quot;],&quot;Method&quot;:&quot;EvalJS&quot;...
+R:  {&quot;WX&quot;:{&quot;Info&quot;:[[0,&quot;ewc-globe: Globe registered&quot;]]...
+T:  {&quot;WC&quot;:{&quot;ID&quot;:&quot;F1.SF.G&quot;,&quot;Properties&quot;:{&quot;Posn&quot;:[10,10],&quot;Size&quot;:[570,765],&quot;Type&quot;:&quot;Globe&quot;}}}
+</code></pre>
+<p>The <code>⎕WC</code> of your first Globe is what made EWC inject the module into the
+client - <a href="../Architecture/#injecting-client-code">once per connection, before the object is
+handled</a> - and only then was the <code>WC</code>
+sent. Your class round-tripped: APL → registry → browser → pixels.</p>
+<p>From here on the loop is quick. After editing APL under <code>APLSource/</code>, call
+<code>GlobePlugin.Register</code> again (class definitions are
+<a href="../Architecture/#registering-a-plugin">copied at registration</a>, so
+re-registering is always safe). After editing <code>globe.js</code>, just reload the
+browser - the loader imports it fresh each connection.</p>
+<h2 id="step-2-an-actual-globe">Step 2 - an actual globe</h2>
+<p>Replace the box with the real thing. globe.gl arrives as one script from a
+CDN. We load it, and later the country polygons, behind cached promises at
+the top of <code>globe.js</code>:</p>
+<pre><code class="language-js">const ENGINE_URL = 'https://unpkg.com/globe.gl';
+const TEXTURE_URL = 'https://unpkg.com/three-globe/example/img/earth-dark.jpg';
+
+let engine;
+function loadEngine() {
+  engine ??= new Promise((resolve, reject) =&gt; {
+    const script = document.createElement('script');
+    script.src = ENGINE_URL;
+    script.onload = () =&gt; resolve(window.Globe);
+    script.onerror = () =&gt; {
+      engine = undefined; // allow a retry on the next mount
+      reject(new Error(`ewc-globe: failed to load ${ENGINE_URL}`));
+    };
+    document.head.appendChild(script);
+  });
+  return engine;
+}
+</code></pre>
+<p>Inside the component, mount the globe into our <code>&lt;div&gt;</code> once the engine is
+ready. Add refs and an effect above the <code>return</code>:</p>
+<pre><code class="language-js">const { Posn, Size } = data?.Properties;
+
+const nodeRef = React.useRef(null);
+const globeRef = React.useRef(null);
+
+React.useEffect(() =&gt; {
+  let disposed = false;
+  loadEngine()
+    .then((Globe) =&gt; {
+      if (disposed) return;
+      const g = Globe()(nodeRef.current)
+        .width(Size?.[1] ?? 600)
+        .height(Size?.[0] ?? 400)
+        .globeImageUrl(TEXTURE_URL);
+      g.controls().autoRotate = true;
+      g.controls().autoRotateSpeed = 1.2;
+      globeRef.current = g;
+    })
+    .catch((e) =&gt; console.error(String(e)));
+  return () =&gt; {
+    disposed = true;
+    globeRef.current?._destructor?.();
+    globeRef.current = null;
+  };
+}, []);
+</code></pre>
+<p>Then change the <code>return</code> to drop the caption and the blue background. The
+globe fills the div itself (keep <code>ref: nodeRef</code> on it):</p>
+<pre><code class="language-js">return React.createElement('div', {
+  id: data.ID,
+  ref: nodeRef,
+  style: {
+    position: 'absolute',
+    top: Posn &amp;&amp; Posn[0],
+    left: Posn &amp;&amp; Posn[1],
+    overflow: 'hidden',
+    ...styles,
+  },
+});
+</code></pre>
+<p>Reload the browser. <strong>You should see the Earth, slowly turning, on a black
+starless sky.</strong> No APL changed in this step, and that's the point: the
+library is entirely the component's business. If you see nothing, the browser
+console is the place to look - a failed CDN load logs there.</p>
+<h2 id="step-3-colour-it-with-your-data">Step 3 - colour it with your data</h2>
+<p>Now for the interesting part, where data crosses the boundary from APL. The
+component will accept pairs of (ISO-3166 alpha-3 code, number) and paint each
+country.</p>
+<p>First, the class grows a property. You might reach for the name <code>Data</code>, and
+then stare at a grey globe wondering why the component never receives it.
+<code>Data</code> is <code>⎕WC</code>'s server-side user-data property, one of a few names that
+<a href="../Architecture/#property-names-that-never-reach-the-client">never reach the client</a>.
+So use <code>Values</code> instead. Add it to <code>PropList.apla</code> and <code>Supported.apla</code>:</p>
+<pre><code class="language-apl">(
+ 'Type'
+ 'Posn'
+ 'Size'
+ 'Values'
+ 'PropList'
+)
+</code></pre>
+<p>and a default (<code>⍬</code>, meaning no data) in the matching position in
+<code>Defaults.apla</code>:</p>
+<pre><code class="language-apl">(
+ 'Globe'
+ 10 10
+ 400 600
+ ⍬
+ ('Type' 'Posn' 'Size' 'Values' 'PropList')
+)
+</code></pre>
+<p>Call <code>GlobePlugin.Register</code> again to pick the class up.</p>
+<p>On the JavaScript side we need the country outlines, which is one more CDN
+fetch next to <code>loadEngine</code>:</p>
+<pre><code class="language-js">const COUNTRIES_URL =
+  'https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson';
+
+let countries;
+function loadCountries() {
+  countries ??= fetch(COUNTRIES_URL).then((r) =&gt; r.json());
+  return countries;
+}
+</code></pre>
+<p>In the component, turn <code>Values</code> into a lookup that the colour accessors read
+<em>through a ref</em>. That is what will let a later <code>⎕WS</code> recolour the globe
+without re-mounting anything:</p>
+<pre><code class="language-js">const { Posn, Size, Values } = data?.Properties;
+
+const valuesRef = React.useRef(new Map());
+valuesRef.current = new Map((Values || []).map(([c, v]) =&gt; [c, v]));
+const max = Math.max(1, ...valuesRef.current.values());
+const maxRef = React.useRef(max);
+maxRef.current = max;
+
+// Natural Earth marks a few countries (France, Norway) ISO_A3 = &quot;-99&quot;
+const iso = (f) =&gt;
+  f.properties.ISO_A3 === '-99' ? f.properties.ADM0_A3 : f.properties.ISO_A3;
+
+const capColor = (f) =&gt; {
+  const v = valuesRef.current.get(iso(f));
+  if (v == null) return 'rgba(100,100,100,0.55)';
+  return `hsl(${Math.round(120 - (120 * v) / maxRef.current)},70%,45%)`;
+};
+const label = (f) =&gt;
+  `&lt;b&gt;${f.properties.ADMIN}&lt;/b&gt;: ${valuesRef.current.get(iso(f)) ?? 'no data'}`;
+</code></pre>
+<p>Then extend the mount effect. Wait for both promises, and give the globe its
+polygon layer. Everything after the polygon setup - the <code>controls()</code> calls,
+<code>globeRef.current = g</code>, the <code>.catch</code> and the cleanup - is unchanged from
+step 2:</p>
+<pre><code class="language-js">Promise.all([loadEngine(), loadCountries()])
+  .then(([Globe, geo]) =&gt; {
+    if (disposed) return;
+    const feats = geo.features.filter((f) =&gt; f.properties.ISO_A2 !== 'AQ');
+    const g = Globe()(nodeRef.current)
+      .width(Size?.[1] ?? 600)
+      .height(Size?.[0] ?? 400)
+      .globeImageUrl(TEXTURE_URL)
+      .polygonsData(feats)
+      .polygonAltitude(0.01)
+      .polygonCapColor(capColor)
+      .polygonSideColor(() =&gt; 'rgba(0,60,60,0.3)')
+      .polygonStrokeColor(() =&gt; '#111')
+      .polygonLabel(label)
+      .polygonsTransitionDuration(300);
+    g.onPolygonHover((h) =&gt; g.polygonAltitude((f) =&gt; (f === h ? 0.06 : 0.01)));
+</code></pre>
+<p>Finally, send some data from the app. The finished plugin's
+<a href="https://github.com/dyalog-labs/ewc-plugins/blob/main/globe/app/RandomData.aplf"><code>RandomData</code></a>
+makes pairs for around 160 countries and randomly leaves about 10% out. To
+start with, a handful will do. In <code>Initialise</code>:</p>
+<pre><code class="language-apl"> data←('GBR' 77)('FRA' 12)('BRA' 95)('JPN' 41)('AUS' 66)
+ 'F1.SF.G'eWC'Globe'('Posn' 10 10)('Size' 570 765)('Values'↑data)
+</code></pre>
+<p>Reload. <strong>Five countries are coloured, the rest sit grey, and hovering any
+country names it</strong> - with its value, or "no data". The grey is deliberate:
+those countries have no data, and a choropleth should say so.</p>
+<h2 id="step-4-events-back-to-apl">Step 4 - events back to APL</h2>
+<p>So far data flows one way. Let's make a click on a country arrive in APL as
+an ordinary event, like a <a href="../../ObjectRef/Button/">Button</a>'s <code>Select</code>.</p>
+<p>Declare the event in the class, so <code>SupportedEvents.apla</code> stops being empty:</p>
+<pre><code class="language-apl">(
+ 'click'
+)
+</code></pre>
+<p>Call <code>GlobePlugin.Register</code> again. In the component's mount effect, wire the
+handler, but only when the application actually registered a callback.
+Sending events nobody asked for is noise:</p>
+<pre><code class="language-js">if ((Event || []).some((e) =&gt; e[0] === 'click')) {
+  g.onPolygonClick((f) =&gt;
+    ewc.socket.send(
+      JSON.stringify({
+        Event: {
+          EventName: 'click',
+          ID: data.ID,
+          Info: [iso(f), f.properties.ADMIN, valuesRef.current.get(iso(f)) ?? 0],
+        },
+      })
+    )
+  );
+}
+</code></pre>
+<p><code>Event</code> joins the destructuring of <code>data?.Properties</code>, and <code>'Event'</code> joins
+<code>PropList</code>, <code>Supported</code> and <code>Defaults</code>, with a default of <code>''</code>.</p>
+<p><code>ewc.socket</code> is the client's own WebSocket, handed to every plugin component.
+Whatever you put in <code>Info</code> arrives as the event's arguments
+(<a href="../Architecture/#events">events</a>). In the app, register a callback and give
+it somewhere to write:</p>
+<pre><code class="language-apl"> 'F1.OUT'eWC'Label' 'Click a country'(10 105)(23 500)
+ 'F1.SF.G'eWC'Globe'('Posn' 10 10)('Size' 570 765)('Values'↑data)('Event' 'click' 'CBGlobe')
+</code></pre>
+<pre><code class="language-apl"> CBGlobe args;info
+⍝ Info is (code name value), sent by the plugin's component
+ info←2↓args
+ 'F1.OUT'eWS'Caption'((2⊃info),' (',(⊃info),'): ',⍕3⊃info)
+</code></pre>
+<p>Reload, then click a country. <strong>The label reads something like
+<code>United Kingdom (GBR): 77</code>.</strong> Your component is now a full participant in the
+EWC event loop. The callback, the <code>args</code> shape and the <code>eWS</code> reply are
+exactly what any built-in class would involve.</p>
+<h2 id="step-5-live-updates">Step 5 - live updates</h2>
+<p>One last flow: APL changing a property on a living object. Add a button:</p>
+<pre><code class="language-apl"> 'F1.NEW'eWC'Button' 'New Data'(10 10)(23 80)('Event' 'Select' 'CBNewData')
+</code></pre>
+<pre><code class="language-apl"> CBNewData args
+ 'F1.SF.G'eWS'Values'RandomData
+ 'F1.OUT'eWS'Caption' 'new data values generated'
+</code></pre>
+<p>On the component side this costs three lines, because step 3 already routed
+the accessors through <code>valuesRef</code>. When <code>Values</code> changes, re-apply them and
+globe.gl animates the recolour itself:</p>
+<pre><code class="language-js">React.useEffect(() =&gt; {
+  const g = globeRef.current;
+  if (!g) return;
+  g.polygonCapColor(capColor).polygonLabel(label);
+}, [Values]);
+</code></pre>
+<p>Reload and press New Data a few times. <strong>The whole planet ripples into a new
+colouring each press.</strong> That's the screenshot at the top of this page.
+<code>GlobeApp.Start 'Desktop'</code> gives you the same thing in its own native window,
+and <a href="../../Usage/Initialisation/">Multi mode</a> gives every browser its own
+globe with its own data.</p>
+<h2 id="what-you-just-learned">What you just learned</h2>
+<p>Each step exercised one seam of the
+<a href="../Architecture/">plugin architecture</a>, and together they are the whole of
+it:</p>
+<ol>
+<li>class → registry → injection → component (the contract)</li>
+<li>the library is the component's private business</li>
+<li>properties carry data in (and why one of them couldn't be called <code>Data</code>)</li>
+<li><code>ewc.socket</code> carries events out</li>
+<li><code>⎕WS</code> mutates live objects</li>
+</ol>
+<p>Swap the library and the shape stays the same. Name your properties and
+events in the class, map them in the component, and copy everything else
+unchanged. The other plugins are worked examples:
+<a href="https://github.com/dyalog-labs/ewc-plugins/tree/main/fireworks">fireworks</a>
+is the smallest complete one,
+<a href="https://github.com/dyalog-labs/ewc-plugins/tree/main/apexcharts">apexcharts</a>
+reads a <code>Dynamic</code> property back from the browser, and
+<a href="https://github.com/dyalog-labs/ewc-plugins/tree/main/kendo">kendo</a> adds a
+build step to wrap a commercial library.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.instant"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
