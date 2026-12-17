@@ -1,0 +1,12 @@
+ CBEmptyName msg;here;root
+⍝ DemoEmptyName: eWG, eWS and eNQ with an empty name, run inside an object and in #
+ here←⎕THIS
+ ⎕CS'F1'                                            ⍝ Inside F1, '' is F1
+ 'TYPE'##.eWS'Caption'('Inside F1: ',''##.eWG'Type')
+ ''##.eWS'Caption' 'Set by empty name'
+ 'CAPTION'##.eWS'Caption'('F1 is now: ',''##.eWG'Caption')
+ {}1 ##.eNQ'' 'KeyPress' 'a'                          ⍝ Runs F1's callback
+ ⎕CS ##
+ here(#.{''⍺.eWS'Caption'⍵})'EWC demo'              ⍝ In #, '' is Root
+ root←here(#.{''⍺.eWG ⍵})'Type'
+ 'F1.OUTSIDE'eWS'Caption'('In #: ',root)

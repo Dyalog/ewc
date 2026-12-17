@@ -1,0 +1,12 @@
+ (caller Name)←caller ownName Name;path
+⍝ An empty name is the object the code is running in, as it is for ⎕WG, ⎕WS and ⎕NQ:
+⍝      F.{''⎕WG'Type'}0   →   Form
+⍝ When caller is an EWC object, step out to its parent and name the object from there.
+⍝ Otherwise the name stays empty and the cover passes it through - in # it is Root.
+
+ :If 0=≢Name
+ :AndIf ~0∊caller.⎕NC'Type' '_EWC_Name'
+     path←refName caller
+     Name←(1-(⌽path)⍳'.')↑path
+     caller←caller.##
+ :EndIf
