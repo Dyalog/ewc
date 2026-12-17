@@ -1,0 +1,9 @@
+ CBGridTextInput msg;values;kind
+⍝ DemoGridTextInput: count CellChanged events; Report says how many, and what F1.G's Values hold
+ :If 'CellChanged'≡2⊃msg
+     GRIDCHANGES+←1
+ :Else
+     values←'F1.G'eWG'Values'
+     kind←(1+∧/,{~0 2∊⍨10|⎕DR ⍵}¨values)⊃'not all numbers' 'all numbers'
+     'F1.OUT'eWS'Caption'('CellChanged ',(⍕GRIDCHANGES),' times; Values are ',kind,': ',⍕,values)
+ :EndIf
