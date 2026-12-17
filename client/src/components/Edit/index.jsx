@@ -728,7 +728,16 @@ const Edit = ({
       const currentValue = (FieldType === "LongNumeric" || FieldType === "Numeric")
         ? (committedEmit !== "" ? Number(committedEmit) : committedEmit)
         : committedEmit;
-      if (originalValue !== currentValue) {
+      // A plain Edit (no FieldType) over a cell that holds a number has text
+      // where the cell has a number, so the two never compare equal. If the
+      // text is just what the field showed for that number, nobody edited it:
+      // leaving the cell must not turn the number into text and report a change.
+      const shown = (v) => normalizeAplFormatted(String(v ?? ""));
+      const untouched =
+        typeof originalValue !== typeof currentValue &&
+        (committedEmit === shown(originalValue) ||
+          (gridContext.formattedValue != null && committedEmit === shown(gridContext.formattedValue)));
+      if (originalValue !== currentValue && !untouched) {
         gridContext.onCellChange(currentValue);
       }
       return;

@@ -1,6 +1,11 @@
- r←caller formatCell ns;id;obj;fmts;cts;cell
+ r←caller formatCell ns;id;obj;fmts;cts;cell;value
  ⍝ From:    {"FormatCell":{"ID":"F1.Holdings","Cell":[3,4],"Value":12345}}
  ⍝ Produce: {"FormatCell":{"ID":"F1.Holdings","Cell":[3,4],"Value":12345,"FormattedValue":" 12,345"}}
+ ⍝
+ ⍝ This runs in the server's own thread on whatever the client sent, so it must not
+ ⍝ fail: an error here stops the server, not a callback. A FormatString is for numbers.
+ ⍝ Text - what a plain Edit (no FieldType) leaves in a cell - is shown as it is, as
+ ⍝ ⎕WC shows it, so there is nothing to send back.
 
  r←''
  :If 9=ns.⎕NC'FormatCell'
@@ -10,8 +15,16 @@
          (fmts cts)←obj.(FormatString CellTypes)
      :AndIf (cell←ns.FormatCell.Cell)∧.≤⍴cts
      :AndIf ns.FormatCell.Value≢⊂'null'
-         ns.FormatCell.FormattedValue←,(fmts⊃⍨cell⌷cts)⎕FMT⍉⍪ns.FormatCell.Value
-         r←1 ⎕JSON ns
+         value←ns.FormatCell.Value
+         :If 0 2∊⍨10|⎕DR value ⍝ Character
+             →0
+         :EndIf
+         :Trap 0
+             ns.FormatCell.FormattedValue←,(fmts⊃⍨cell⌷cts)⎕FMT⍉⍪value
+             r←1 ⎕JSON ns
+         :Else
+             'W'Log'Unable to format cell ',(⍕cell),' of ',id,': ',⎕DMX.EM
+         :EndTrap
      :Else
          'W'Log'Unable to process FormatCell on ',id,'.'
      :EndIf

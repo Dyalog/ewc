@@ -15,6 +15,7 @@
  'Fonts'
  'Grids'
  'Grid'
+ 'GridTextInput'
  'GridScroll'
  'GridStyles'
  'GridCSS'
