@@ -239,6 +239,12 @@ const App = () => {
 
     // Check if the key already exists at the final level
     const finalKey = splitID[splitID.length - 1];
+    // A created object is a new object, whatever was called that before. What
+    // the client remembers under the ID (a List's selection, an Edit's text...)
+    // belonged to the old one, and localStorage outlives it: it is shared by
+    // every window of the origin and is still there when the name is reused,
+    // so ⎕WG would answer for an object that no longer exists.
+    if (mode === "WC") localStorage.removeItem(data.ID);
     if (currentLevel.hasOwnProperty(finalKey)) {
       if (mode === "WC") {
         if (data.Properties && data.Properties.Type === "Form") {
@@ -250,6 +256,11 @@ const App = () => {
           ID: data.ID,
           ...data,
         };
+        // The component is still mounted, holding the old object's state
+        // (see List.jsx): tell it what the new object starts with.
+        if (data.Properties) {
+          document.dispatchEvent(new CustomEvent('EWC-WS-'+data.ID, {detail: data.Properties}));
+        }
       } else if (mode === "WS") {
         // Try to prevent the resize loop issue where client and server send
         // slightly disagreeing sizes backwards and forwards forever.

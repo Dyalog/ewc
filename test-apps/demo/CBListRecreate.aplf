@@ -1,0 +1,11 @@
+ CBListRecreate msg
+⍝ DemoListRecreate: replace F1.L with a shorter List and ask what is selected.
+⍝ AGAIN leaves the new List as created; EXPUNGE removes the old one first and selects in the new one.
+ :If 'EXPUNGE'≡¯7↑⊃msg
+     eEX'F1.L'
+     'F1.L'eWC'List'('Items'('Spain' 'Italy' 'Greece'))('Posn'(12 12))('Size'(130 200))
+     'F1.L'eWS'SelItems'(0 1 0)
+ :Else
+     'F1.L'eWC'List'('Items'('France' 'England'))('Posn'(12 12))('Size'(130 200))
+ :EndIf
+ CBListRecreateAsk msg

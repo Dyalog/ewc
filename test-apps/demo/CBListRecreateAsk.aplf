@@ -1,0 +1,3 @@
+ CBListRecreateAsk msg
+⍝ DemoListRecreate: show F1.L's SelItems
+ 'F1.SEL'eWS'Caption'('SelItems: ',⍕'F1.L'eWG'SelItems')

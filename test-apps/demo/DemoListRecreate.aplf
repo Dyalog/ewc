@@ -1,0 +1,10 @@
+ DemoListRecreate connected
+⍝ A List created again under the same name starts afresh: ⎕WG 'SelItems' is the new List's
+ EWC.CONNECTED←connected
+
+ 'F1'eWC'Form' 'List created again'(50 50)(230 460)('Coord' 'Pixel')
+ 'F1.L'eWC'List'('Items'('One' 'Two' 'Three' 'Four' 'Five' 'Six'))('Posn'(12 12))('Size'(130 200))
+ 'F1.AGAIN'eWC'Button' 'Create it again'(12 230)(24 140)('Event' 'Select' 'CBListRecreate')
+ 'F1.EXPUNGE'eWC'Button' 'Expunge, create, select'(44 230)(24 140)('Event' 'Select' 'CBListRecreate')
+ 'F1.ASK'eWC'Button' 'Ask'(76 230)(24 140)('Event' 'Select' 'CBListRecreateAsk')
+ 'F1.SEL'eWC'Label' ''(160 12)(22 436)
