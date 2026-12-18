@@ -1,4 +1,4 @@
- {prefix}Init args;mode;z;i;t;fn;folder;⎕TRAP;DPR_FORM;_EWC;dc
+ {prefix}Init args;mode;z;i;t;fn;folder;⎕TRAP;DPR_FORM;_EWC;dc;prevloc
  ⎕IO←⎕ML←1
  :If '#.EWC'≢⍕⎕THIS
      'EWC must be loaded as #.EWC' ⎕SIGNAL 11
@@ -22,6 +22,7 @@
      ('EWC source folder "',FOLDER,' not found') ⎕SIGNAL 11
  :EndIf
 
+ prevloc←⍬ ⋄ :If 9=⎕NC'CODELOCATION' ⋄ prevloc←CODELOCATION ⋄ :EndIf ⍝ From an earlier Init, if any
  :If 80=⎕DR args ⋄ args←⊆args ⋄ :EndIf
  :Select ≢args←,args
  :Case 1 ⋄ mode←⊃args ⋄ CODELOCATION←⊃⎕RSI
@@ -87,6 +88,12 @@
  RECORD←0
  UNSUPPORTEDSEEN←0 ⍝ Banner goes into UNSUPPORTEDLOG on the first gap
  USEWIN32←0
+
+ ⍝ An earlier Init from another namespace left its _EWC (and Timer) behind;
+ ⍝ events then name objects relative to it ("demo.F1" for "F1"), so drop it
+ :If (9=⎕NC'prevloc')∧prevloc≢CODELOCATION
+     prevloc.⎕EX'_EWC'
+ :EndIf
 
  :If MODE≠2 ⍝ Only going to have 1 instance of codelocation
      make_EWC CODELOCATION ⍝ So create the timer here
