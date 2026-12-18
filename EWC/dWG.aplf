@@ -3,11 +3,11 @@
 
  Name←⍕∊Name
 
- caller←findCaller
+ (caller Name)←findCaller ownName Name ⍝ '' is the object the code runs in
  (Name nsname)←caller removeCaller Name
 
  (ID conn)←getConnection caller Name
- :If (⊂,Name)∊,¨'⎕SE' '#' '.' ⍝ Pass WG of System properties through
+ :If (⊂,Name)∊,¨'⎕SE' '#' '.' '' ⍝ Pass WG of System properties through ('' here: not in an EWC object)
      :If (⊃Name)≠'⎕'
      :AndIf (⎕C Props)≡'devcaps'
         :If (MODE>0)∨'Mac'≡3↑⊃'.' ⎕WG 'APLVersion'
