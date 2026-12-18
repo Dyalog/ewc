@@ -1,0 +1,3 @@
+ CBNQNative msg
+⍝ DemoNQQueue: queue a Timer event on a native Timer
+ ⎕NQ'NQTIMER' 'Timer'

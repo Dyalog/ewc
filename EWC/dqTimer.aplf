@@ -1,6 +1,9 @@
- dqTimer args;R;done;code;sns;names;i;n;e;m;timer;name;⎕TRAP
+ dqTimer args;R;done;code;sns;names;i;n;e;m;timer;name;⎕TRAP;ewc
 ⍝ Handle one Timer event for interactive operation - called on event 1001
  R←3⊃args
+ ewc←⍎{(-(⌽⍵)⍳'.')↓⍵}⍕⊃args
+ :If (≢ewc.PENDING)<i←ewc.PENDING⍳⊂R ⋄ →0 ⋄ :EndIf ⍝ Already processed: ∆DQ re-posts what is pending when it starts
+ ewc.PENDING←ewc.PENDING/⍨i≠⍳≢ewc.PENDING
 
  :If (⊂'∆DQ')∊⎕SI    ⍝ If we are in a ∆DQ
      done←0 ⋄ names←0⍴⊂''

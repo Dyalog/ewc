@@ -1,0 +1,8 @@
+ CBNQByRef msg;ref
+⍝ DemoNQQueue: eNQ F1.RTARGET's Select by ref, queued (mode 0) or run at once (mode 1)
+ ref←F1.RTARGET
+ :If 'BYREF1'≡¯6↑⊃msg
+     {}1 eNQ ref'Select'
+ :Else
+     eNQ ref'Select'
+ :EndIf

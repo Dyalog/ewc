@@ -6,7 +6,8 @@
 
  ⎕TRAP←0 'S'
  LogCalls Name 'WS' Props
- :If (⊂,Name)∊,¨'⎕SE' '#' '.' ⍝ Pass WS of System properties through
+ (caller Name)←findCaller ownName Name ⍝ '' is the object the code runs in
+ :If (⊂,Name)∊,¨'⎕SE' '#' '.' '' ⍝ Pass WS of System properties through ('' here: not in an EWC object)
     :Trap 0
        ⍝ Run it in the caller's space: ⎕WS resolves a callback name (e.g. Root's
        ⍝ 'Event' 'WinIniChange' 'fn') where it executes, so a bare ⎕WS here would
@@ -18,7 +19,6 @@
     :EndTrap
  :EndIf
 
- caller←findCaller
  (Name nsname)←caller removeCaller Name
  (type class objref)←getObj nsname
  ('Not a EWC object: ',(⍕caller),'.',Name)⎕SIGNAL (0=≢type)/11

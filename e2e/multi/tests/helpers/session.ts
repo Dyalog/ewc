@@ -445,9 +445,10 @@ export async function openSessions(
 export async function waitForServerState(
   observer: MultiSession,
   pred: (s: { clones: string[]; closed: string[] }) => boolean,
-  opts: { timeout?: number; label?: string } = {}
+  opts: { timeout?: number; label?: string; interval?: number } = {}
 ): Promise<{ clones: string[]; closed: string[] }> {
   const timeout = opts.timeout ?? 20000;
+  const interval = opts.interval ?? 400;
   const started = Date.now();
   let last = await observer.refresh();
 
@@ -458,7 +459,7 @@ export async function waitForServerState(
           `Last seen: clones=[${last.clones.join(' ')}] closed=[${last.closed.join(' ')}]`
       );
     }
-    await observer.page.waitForTimeout(400);
+    await observer.page.waitForTimeout(interval);
     last = await observer.refresh();
   }
 
