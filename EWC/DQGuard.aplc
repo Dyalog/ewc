@@ -1,0 +1,25 @@
+:Class DQGuard
+⍝ Localised in ∆DQ: undoes its nesting bookkeeping however the frame is left - return, error or ⎕TRAP cut-back
+
+    :Field Private ewc
+    :Field Private tix
+    :Field Private level
+    :Field Private timer
+    :Field Private old
+
+    ∇ make args
+      :Access Public
+      :Implements Constructor
+      (ewc tix level timer old)←args
+    ∇
+
+    ∇ unmake
+      :Implements Destructor
+      :Trap 0
+          ewc.TIMERACTIVE←old
+          ewc.DQDEPTHS[tix]←level-1
+          :If level>1 ⋄ ewc.⎕EX timer ⋄ :EndIf
+      :EndTrap
+    ∇
+
+:EndClass
