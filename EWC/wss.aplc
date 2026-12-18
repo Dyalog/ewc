@@ -146,9 +146,20 @@
       r←ServerName,'.CON',,'ZI8'⎕FMT conx
     ∇
 
-    ∇ Listen;rc;obj;evt;data;wres;hdrs;conx;headers;httpver;url;method
+    ∇ Listen;rc;obj;evt;data;wres;hdrs;conx;headers;httpver;url;method;swept
+      swept←3⊃⎕AI
       :While ~_stop
           (rc obj evt data)←4↑wres←LDRC.Wait ServerName WaitTimeout
+          ⍝ A server that always has traffic never times out in Wait, so OnTimeout
+          ⍝ also runs once WaitTimeout has passed since it last ran
+          :If (rc=100)∨(evt≡'Timeout')
+              swept←3⊃⎕AI
+          :ElseIf WaitTimeout≤(3⊃⎕AI)-swept
+              swept←3⊃⎕AI
+              :If 0≠'Timeout'RunHandler 0 ServerName'Timeout' 100
+                  :Leave
+              :EndIf
+          :EndIf
           :Select rc
           :Case 0
               :Select evt

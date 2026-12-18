@@ -122,8 +122,14 @@ test.describe('Multi mode — session lifecycle', () => {
     );
     const victim = await step('a second user connects', async () => openSession(browser));
 
+    // Session ids are recycled, so the close log already names this clone
+    const closesOf = (closed: string[]) => closed.filter((ns) => ns === victim.ns).length;
+    let closesBefore = 0;
+
     await step('observer sees both clones', async () => {
-      expect((await observer.refresh()).clones).toContain(victim.shortNs);
+      const before = await observer.refresh();
+      expect(before.clones).toContain(victim.shortNs);
+      closesBefore = closesOf(before.closed);
     });
 
     await step(`kill ${victim.ns}'s socket with no Close signal`, async () => {
@@ -134,11 +140,13 @@ test.describe('Multi mode — session lifecycle', () => {
       const after = await waitForServerState(
         observer,
         (s) => !s.clones.includes(victim.shortNs),
-        { timeout: 60000, label: `abandoned ${victim.ns} to be reaped` }
+        // Polls faster than the server's idle timeout: a server that is never
+        // idle must reap too
+        { timeout: 10000, interval: 100, label: `abandoned ${victim.ns} to be reaped` }
       );
 
       expect(after.clones).not.toContain(victim.shortNs);
-      expect(after.closed).toContain(victim.ns);
+      expect(closesOf(after.closed)).toBe(closesBefore + 1);
     });
   });
 });
