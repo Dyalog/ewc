@@ -8,6 +8,7 @@
  'DQGap'
  'NQQueue'
  'EmptyName'
+ 'WGTimeout'
  'ListRecreate'
  'Combo'
  'EdgeStyle'

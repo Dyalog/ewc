@@ -1,0 +1,7 @@
+ DemoWGTimeout connected
+⍝ WG_TIMEOUT, how long eWG waits for the client, is a setting: one made before EWC.Init is kept.
+⍝ Run sets it to 10 before EWC.Init, for a client busy drawing a large Bitmap.
+ EWC.CONNECTED←connected
+
+ 'F1'eWC'Form' 'WG_TIMEOUT'(50 50)(80 360)('Coord' 'Pixel')
+ 'F1.VALUE'eWC'Label'('WG_TIMEOUT is ',⍕EWC.WG_TIMEOUT)(12 12)(22 330)
