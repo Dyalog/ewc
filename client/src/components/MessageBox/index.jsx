@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./MessageBox.css";
 import { isElement } from "lodash";
 import { FcInfo } from "react-icons/fc";
@@ -29,6 +29,12 @@ const MsgBox = ({ data, onClose, isDesktop, options }) => {
 
 
   let renderCheck = options.Desktop === 1 ? false : true
+
+  // In Desktop mode a MsgBox is a window of its own, with no header of its own
+  // drawn: its Caption is the window's title, as a Form's is
+  useEffect(() => {
+    if (!renderCheck && typeof Caption === "string" && Caption.length) document.title = Caption;
+  }, [Caption, renderCheck]);
   
   // let renderCheck = true
   return (

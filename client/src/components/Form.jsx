@@ -39,9 +39,12 @@ const Form = ({ data }) => {
     Caption,
   } = data?.Properties;
 
-  // A ⎕WC Form's Caption is its window title.
+  // A ⎕WC Form's Caption is its window title. A Form floating over the page
+  // (Browser mode, not the Primary) shows its Caption in its own title bar: the
+  // page, which is the Primary's window, keeps the Primary's.
   useEffect(() => {
     if (typeof Caption === 'string' && Caption.length) {
+      if (document.getElementById(data?.ID)?.closest('.floatform')) return;
       document.title = Caption;
     }
   }, [Caption]);
