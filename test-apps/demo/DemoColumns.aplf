@@ -1,8 +1,10 @@
  DemoColumns connected
 ⍝ Points and Size are given as columns, (ys)(xs); one value in a column stands for every row, as in ⎕WC.
 ⍝ T: three lines of text, all at x=120. R: three rectangles at x=200, all of one Size.
+⍝ M: three rectangles at x=260 whose Points are a matrix, one row per rectangle, as ⎕WC also takes them.
  EWC.CONNECTED←connected
 
  'F1'eWC'Form' 'Columns'(50 50)(140 400)('Coord' 'Pixel')
  'F1.T'eWC'Text'('Top' 'Bottom' 'Left')((10 35 60)120)
  'F1.R'eWC'Rect'((10 40 70)200)(20 30)
+ 'F1.M'eWC'Rect'(↑(10 260)(40 260)(70 260))(20 30)

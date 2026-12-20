@@ -3,6 +3,8 @@
 // n of them if n is given, extending a single value as ⎕WC does.
 export const columnPairs = (cols, n) => {
   if (!cols) return cols;
+  // Points given as a matrix, one row per point (↑(10 20)(30 40)), arrive one level deeper: [[ys, xs]]
+  if (cols.length === 1 && Array.isArray(cols[0]) && Array.isArray(cols[0][0])) cols = cols[0];
   const ys = [].concat(cols[0]);
   const xs = [].concat(cols[1]);
   const len = n ?? Math.max(ys.length, xs.length);

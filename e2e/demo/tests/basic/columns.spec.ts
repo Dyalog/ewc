@@ -12,6 +12,7 @@ const CDP_PORT = parseInt(process.env.CDP_PORT || '8080', 10);
 // rectangles threw "Cannot read properties of undefined (reading '0')" and
 // blanked the page. A real-world ⎕WC application lost two of three labels to
 // x=0, and its colour map editor (1024 rectangles of one Size) blanked the page.
+// Points given as a matrix (one row per point) drew one rectangle at the corner.
 test.describe('DemoColumns', () => {
   let page: Page;
 
@@ -32,6 +33,13 @@ test.describe('DemoColumns', () => {
       await expect(r).toHaveCSS('left', '200px');
       await expect(r).toHaveAttribute('width', '31');
       await expect(r).toHaveAttribute('height', '21');
+    }
+  });
+  test('Points given as a matrix, one row per rectangle, place every rectangle', async () => {
+    for (const i of [1, 2, 3]) {
+      const r = page.locator(`[id="F1.M-r${i}"]`);
+      await expect(r).toHaveCSS('left', '260px');
+      await expect(r).toHaveCSS('top', `${[10, 40, 70][i - 1]}px`);
     }
   });
 });
