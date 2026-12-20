@@ -1,0 +1,9 @@
+ DemoBitmapRedraw connected
+⍝ An Image shows the BitMap it names as it is now: a BitMap made again under the same name (a redraw)
+⍝ replaces what the Image shows, as in ⎕WC
+ EWC.CONNECTED←connected
+
+ 'F1'eWC'Form' 'Bitmap redraw'(50 50)(120 300)('Coord' 'Pixel')
+ 'b'eWC'Bitmap'('CBits'(20 40⍴256⊥255 0 0))
+ 'F1.I'eWC'Image'('Points'(40 20))('Picture' 'b')
+ 'F1.REDRAW'eWC'Button' 'Redraw blue'(10 120)(24 120)('Event' 'Select' 'CBBitmapRedraw')

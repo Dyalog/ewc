@@ -1,0 +1,4 @@
+ CBBitmapRedraw msg
+⍝ DemoBitmapRedraw: make the BitMap again, blue, and show it, as an application's redraw does
+ 'b'eWC'Bitmap'('CBits'(20 40⍴256⊥0 0 255))
+ 'F1.I'eWS'Picture' 'b'

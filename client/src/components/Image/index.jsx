@@ -4,7 +4,7 @@ import { handleMouseDoubleClick, handleContextMenu,
 import BitmapCanvas from './BitmapCanvas';
 
 const Image = ({ data }) => {
-  const { findDesiredData, socket } = useAppData();
+  const { findDesiredData, findCurrentData, socket } = useAppData();
   const { Points, Picture, Visible, Event, CSS } = data?.Properties;
   const customStyles = parseFlexStyles(CSS);
 
@@ -39,7 +39,9 @@ const Image = ({ data }) => {
         const picName = typeof picNames[index] === 'string'
           ? picNames[index]
           : picNames[0];
-        const imageObject = findDesiredData(picName);
+        // The object as it is now: a BitMap made again under the same name ('b'⎕WC'Bitmap'('CBits'…) on
+        // every redraw) replaces the old one in dataRef, while socketData keeps the first one too.
+        const imageObject = findCurrentData(picName) ?? findDesiredData(picName);
         const cbits = imageObject?.Properties?.CBits;
 
         // Points are ABSOLUTE positions within the parent, so they have to win
