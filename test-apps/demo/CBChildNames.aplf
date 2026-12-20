@@ -1,0 +1,3 @@
+ CBChildNames msg
+⍝ DemoChildNames: read each child's Caption through a ref, as DIRECT mode code does
+ F1.RESULT.Caption←'Read: ',⍕F1.(r a v n data).Caption

@@ -10,6 +10,7 @@
  'EmptyName'
  'WGTimeout'
  'DQDot'
+ 'ChildNames'
  'ListRecreate'
  'Combo'
  'EdgeStyle'
