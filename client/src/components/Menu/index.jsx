@@ -57,6 +57,7 @@ const Menu = ({ data }) => {
     <DropDown
       data={updatedData}
       parentData={data}
+      alignRight={String(Align).toLowerCase() === 'right'}
       style={style}
       customStyles={{ ...alignStyles, ...activeStyles, ...customStyles }}
       title={
