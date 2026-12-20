@@ -181,6 +181,9 @@ const Form = ({ data }) => {
         handleMouseDoubleClick(e, socket, Event, data?.ID);
       }}
       id={data?.ID}
+      // The menu bar drawn inside this element is not part of the Form's client
+      // area: sizeposn.js takes it off what ⎕WG Size and Posn report
+      data-menubar={hasMenuBar ? MENUBAR_HEIGHT : undefined}
       style={{
         ...formStyles,
         ...fontStyles,

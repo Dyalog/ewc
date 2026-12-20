@@ -17,6 +17,7 @@ const MenuBar = ({ data }) => {
       style={{
         display: Visible == 0 ? 'none' : 'flex',
         alignItems: 'center',
+        height: '25px', // what the Form reserves for it: MENUBAR_HEIGHT in Form.jsx
         background: '#F0F0F0',
         color: '#000',
         width: '100%',
