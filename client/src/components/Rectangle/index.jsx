@@ -1,6 +1,6 @@
 import { useAppData } from '../../hooks';
 import { handleMouseDoubleClick, handleContextMenu,
-  handleMouseDown, handleMouseEnter, handleMouseLeave, handleMouseMove, handleMouseUp, handleMouseWheel, parseFlexStyles, rgbColor } from '../../utils';
+  handleMouseDown, handleMouseEnter, handleMouseLeave, handleMouseMove, handleMouseUp, handleMouseWheel, parseFlexStyles, rgbColor, columnPairs } from '../../utils';
 
 const Rectangle = ({
   data,
@@ -11,8 +11,9 @@ const Rectangle = ({
   const { socket } = useAppData();
 
   const customStyles = parseFlexStyles(CSS);
-  const pointsArray = Points && Points[0].map((y, i) => [Points[1][i], y]);
-  const sizeArray = Size && Size[0].map((y, i) => [Size[1][i], y]);
+  const pointsArray = columnPairs(Points);
+  // One Size for many Points is the size of every rectangle, as in ⎕WC
+  const sizeArray = pointsArray && columnPairs(Size, pointsArray.length);
 
   const hasFCol = data?.Properties.hasOwnProperty('FCol');
 
