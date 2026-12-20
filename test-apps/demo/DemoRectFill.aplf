@@ -1,0 +1,7 @@
+ DemoRectFill connected
+⍝ A solid Rect (FStyle 0) with no FillCol is filled with its FCol, as in ⎕WC; with a FillCol, with that
+ EWC.CONNECTED←connected
+
+ 'F1'eWC'Form' 'Rect fill'(50 50)(120 300)('Coord' 'Pixel')
+ 'F1.A'eWC'Rect'(20 20)(60 80)('FCol' 255 0 0)('FStyle' 0)
+ 'F1.B'eWC'Rect'(20 120)(60 80)('FCol' 255 0 0)('FStyle' 0)('FillCol' 0 0 255)
