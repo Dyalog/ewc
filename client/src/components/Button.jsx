@@ -19,6 +19,32 @@ import { useEffect, useState } from "react";
 import { useRef } from "react";
 import { getObjectById, getImageStyles } from "../utils";
 
+// A Caption as ⎕WC shows it: "&" is not shown, it marks the next character as
+// the accelerator, which is underlined ("&Lock other users" -> Lock other
+// users, L underlined). "&&" is a plain ampersand.
+const captionWithAccelerator = (caption) => {
+  if (typeof caption !== "string" || !caption.includes("&")) return caption;
+  const parts = [];
+  let text = "";
+  let marked = false;
+  for (let i = 0; i < caption.length; i++) {
+    if (caption[i] !== "&") {
+      text += caption[i];
+    } else if (caption[i + 1] === "&") {
+      text += "&";
+      i++;
+    } else if (!marked && i + 1 < caption.length) {
+      if (text) parts.push(text);
+      text = "";
+      parts.push(<u key={i}>{caption[i + 1]}</u>);
+      marked = true;
+      i++;
+    }
+  }
+  if (text) parts.push(text);
+  return parts;
+};
+
 const Button = ({
   data,
 }) => {
@@ -279,7 +305,7 @@ const Button = ({
             handleCheckBoxEvent(e.target.checked);
           }}
         />
-        <label style={{ whiteSpace: "nowrap", ...customStyles }} htmlFor={data?.ID}>{Caption}</label>
+        <label style={{ whiteSpace: "nowrap", ...customStyles }} htmlFor={data?.ID}>{captionWithAccelerator(Caption)}</label>
       </div>
     );
   }
@@ -387,7 +413,7 @@ const Button = ({
           }}
           onChange={() => {}}
         />
-        <label style={{ whiteSpace: "nowrap", ...customStyles }} htmlFor={data?.ID}>{Caption}</label>
+        <label style={{ whiteSpace: "nowrap", ...customStyles }} htmlFor={data?.ID}>{captionWithAccelerator(Caption)}</label>
       </div>
     );
   }
@@ -456,15 +482,7 @@ const Button = ({
       ) : null}
 
       {hasCaption ? (
-        data?.Properties?.Caption?.includes("&") ? (
-          <span
-            dangerouslySetInnerHTML={{
-              __html: data?.Properties?.Caption.replace(/&(\w)/, "<u>$1</u>")
-            }}
-          ></span>
-        ) : (
-          <span>{data?.Properties?.Caption}</span>
-        )
+        <span>{captionWithAccelerator(data?.Properties?.Caption)}</span>
       ) : null}
     </div>
   );
