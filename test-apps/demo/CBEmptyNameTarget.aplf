@@ -1,0 +1,4 @@
+ CBEmptyNameTarget msg
+⍝ DemoEmptyName: F1's own callback, numbering its calls
+ EMPTYHITS+←1
+ 'F1.NQ'eWS'Caption'('F1 callback ',(⍕EMPTYHITS),': ',(⊃msg),' ',⍕2⊃msg)

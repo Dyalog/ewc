@@ -12,13 +12,13 @@
  :Else
      caller←findCaller
  :EndIf
- name←refName⊃Event
+ (caller name)←caller ownName refName⊃Event ⍝ '' is the object the code runs in
  (ID conn)←getConnection caller name
  (Name nsname)←caller removeCaller name ⍝ (2×'#.'≡2↑⊃Event)↓⊃Event
  (⊃Event)←Name
  :If 0=⎕NC'Mode' ⋄ Mode←0 ⋄ :EndIf
  ⍝ :If Mode=1 ⋄ Mode←0 ⋄ :EndIf ⍝ /// As an experiment, pretend they are the same
- :If (,¨1↑Event)∊,¨'.' '#' '⎕SE' ⍝ Pass NQ to system objects through, in the caller's space as native ⎕NQ runs
+ :If (,¨1↑Event)∊,¨'.' '#' '⎕SE' '' ⍝ Pass NQ to system objects through ('' here: not in an EWC object), in the caller's space as native ⎕NQ runs
      →0⊣R←Mode(⊃(⎕RSI~TOOLSPACES),#).⎕NQ Event
  :EndIf
  given←2⊃Event                  ⍝ A callback run from here gets the event as ⎕NQ gave it
