@@ -1,0 +1,17 @@
+ DemoGridTextInput connected;g
+⍝ Numbers shown through a FormatString and edited in a plain Edit (no FieldType).
+⍝ Moving through the cells is not editing them: Values stay numbers and CellChanged does not fire.
+ EWC.CONNECTED←connected
+ GRIDCHANGES←0
+
+ 'F1'eWC'Form' 'Grid text input'(50 50)(220 460)('Coord' 'Pixel')
+ g←'F1.G'
+ g eWC'Grid'('Posn'(12 12))('Size'(90 300))('Values'(3 2⍴12 250 7 1500 31 42))('ColTitles'('No.' 'Amount'))('CellWidths'(80 120))('TitleWidth' 30)('CurCell'(1 1))
+ (g,'.E')eWC'Edit'
+ g eWS'Input'(⊂g,'.E')
+ g eWS'CellTypes'(3 2⍴1)
+ g eWS'FormatString'('I6' '')
+ g eWS'Event'(⊂'CellChanged' 'CBGridTextInput')
+
+ 'F1.REPORT'eWC'Button' 'Report'(115 12)(24 100)('Event' 'Select' 'CBGridTextInput')
+ 'F1.OUT'eWC'Label' ''(150 12)(22 436)
