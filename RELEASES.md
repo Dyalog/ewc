@@ -1,5 +1,35 @@
 # Releases
 
+## [v0.7.0] - 2026-12-21
+
+### Caution
+
+Only supporting Dyalog ≥20.0
+
+### New
+
+- `EWC.UNSUPPORTED`: report (1) or signal (2) uses of `⎕WC` features EWC does
+  not implement, collected in `ewc-unsupported.log`.
+- `FontObj` accepts an inline font specification, as `⎕WC` does.
+- `Static`, `Locator`, subsidiary Forms and `Bitmap` `CBits` are now complete
+  on the server side.
+- `Edit`: `BCol` sets the input's background colour.
+- Plugin documentation.
+
+### Improved
+
+- `eNQ`/`eDQ` event-loop fixes, including events lost between two `eDQ`s.
+- An empty name in `eWG`/`eWS`/`eNQ` means the current object, as in `⎕WG`.
+- An object created under a reused name no longer reports the old object's
+  state (e.g. a `List`'s `SelItems`).
+- `Grid`: leaving an unedited formatted numeric cell no longer commits it or
+  stops the server.
+- Check box and radio button captions hide the `&` accelerator.
+- Calling `EWC.Init` in nested namespaces now deletes the preceding instances.
+- Multi mode: thread wake-order fix for Dyalog 21.0.
+- Smaller release zip.
+- Client upgraded to React 19; tooling to Yarn 4.
+
 ## [v0.6.1] - 2026-09-22
 
 ### Caution
