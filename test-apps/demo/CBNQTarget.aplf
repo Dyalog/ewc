@@ -1,0 +1,4 @@
+ CBNQTarget msg
+⍝ DemoNQQueue: F2.TARGET's callback, numbering its calls
+ TARGETHITS+←1
+ 'F1.QUEUED'eWS'Caption'('Target callback ',(⍕TARGETHITS),': ',⍕msg)

@@ -1,0 +1,4 @@
+ r←CBArgsZero msg
+⍝ DemoCallbackArgs: a callback giving 0 inhibits the event - this KeyPress vetoes the key
+ 'F1.OUT'eWS'Caption' 'callback: result 0'
+ r←0

@@ -1,4 +1,4 @@
- {R}←∆DQ names;⎕TRAP;caller;class;type;HR;timers;event;done;interrupt;tkn;m;i;types;z;modal;ID;conn;e;n;id;obs;pre;TIMERNAME;TIMERACTIVE;timer;OLDTIMER;level;tid
+ {R}←∆DQ names;⎕TRAP;caller;class;type;HR;timers;event;done;interrupt;tkn;m;i;types;z;modal;ID;conn;e;n;id;obs;pre;TIMERNAME;TIMERACTIVE;timer;OLDTIMER;level;tid;guard
  ⎕TRAP←0 'S'
 
  caller←findCaller
@@ -16,6 +16,7 @@
  level←caller._EWC.DQDEPTHS[i]←1+i⊃caller._EWC.DQDEPTHS
  TIMERNAME←'TIMER',⍕level ⍝ A queue of its own for each nesting level
  OLDTIMER←caller._EWC.TIMERACTIVE
+ guard←⎕NEW DQGuard(caller._EWC i level TIMERNAME OLDTIMER) ⍝ Undoes the above however ∆DQ is left
 
  names←,⊆names
  names←⊃¨caller removeCaller¨names
@@ -50,6 +51,9 @@
 
  caller._EWC.TIMERACTIVE←TIMERNAME
  (⊃obs) ⎕WS 'Data' names
+ :For e :In caller._EWC.PENDING ⍝ Events left on an outer level's queue are this eDQ's to process
+     ⎕NQ(⊃obs)1001 e
+ :EndFor
  :If USEHR ⍝ In Desktop mode, also DQ all the HTMLRenderers
      obs,←pre∘,¨names,¨(modal∨types∊⊂'Form')/¨⊂'.HR'
  :EndIf
@@ -83,9 +87,3 @@
      z←dWX(⊃names)'OnlyDQ'
  :EndIf
  'INTERRUPT'⎕SIGNAL interrupt/999
-
- caller._EWC.TIMERACTIVE←OLDTIMER
- caller._EWC.DQDEPTHS[i]←level-1
- :If level>1 ⍝ More that one level of DQ
-     ⎕EX ⊃obs
- :EndIf
