@@ -1,0 +1,13 @@
+ DemoChildNames connected
+⍝ Children may have any name, including short ones such as r, a, v and n, and data. EWC's proxy
+⍝ namespaces once evaluated names among locals of their own with those names.
+ EWC.CONNECTED←connected
+
+ 'F1'eWC'Form' 'Child names'(50 50)(140 400)('Coord' 'Pixel')
+ 'F1.r'eWC'Label' 'r'(12 12)(20 40)
+ 'F1.a'eWC'Label' 'a'(12 60)(20 40)
+ 'F1.v'eWC'Label' 'v'(12 108)(20 40)
+ 'F1.n'eWC'Label' 'n'(12 156)(20 40)
+ 'F1.data'eWC'Label' 'data'(12 204)(20 60)
+ 'F1.READ'eWC'Button' 'Read them'(44 12)(24 120)('Event' 'Select' 'CBChildNames')
+ 'F1.RESULT'eWC'Label' ''(80 12)(22 376)

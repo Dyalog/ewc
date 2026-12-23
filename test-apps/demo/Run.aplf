@@ -6,6 +6,7 @@
  EWC←##.EWC
  EWC.PORT←22322
  EWC.SHOWDEVTOOLS←0
+ EWC.WG_TIMEOUT←10 ⍝ a setting, kept by Init: a client drawing a large Bitmap can take seconds to answer eWG
 
  :If 0=≢root←{⊃⎕NPARTS ¯1↓⍵}⊃⎕NPARTS 4⊃5179⌶⊃⎕SI
  :AndIf 0=≢root←{6::'' ⋄ EWC.FOLDER,'/test-apps'}⍬ ⍝ demo lives under test-apps/

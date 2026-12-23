@@ -75,6 +75,14 @@ the base window; other Forms float above it. `⎕WC` has no `Primary` property, 
 existing application cannot ask for this. Set `EWC.PRIMARYFIRSTFORM←1` before
 `EWC.Init` to treat the first Form an application creates as Primary. Defaults to 0.
 
+## WG_TIMEOUT
+
+How many seconds `eWG` waits for the client to answer before it signals an error. Defaults to 3.
+A client that is busy (drawing a large Bitmap, for example) can take longer than that, and the
+application then fails on a `⎕WG` it made meanwhile. Set it before `EWC.Init`:
+
+`EWC.WG_TIMEOUT←10`
+
 ## LOGMODES
 
 This variable allows you to control the log messages that are output to the session

@@ -1,0 +1,5 @@
+ CBDQDot msg;r
+⍝ DemoDQDot: wait in eDQ'.' until F1.DONE is pressed, and show what it returned
+ 'F1.RESULT'eWS'Caption' 'Waiting in eDQ ''.'''
+ r←eDQ'.'
+ 'F1.RESULT'eWS'Caption'('eDQ ''.'' returned ',⍕2↑r)

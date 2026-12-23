@@ -10,6 +10,7 @@ import {
   handleMouseWheel,
   parseFlexStyles,
   rgbColor,
+  columnPairs,
 } from "../../utils";
 import { useAppData } from "../../hooks";
 import * as Globals from "../../Globals";
@@ -94,8 +95,7 @@ const Text = ({ data, fontProperties }) => {
 
   const newPoints = flattenIfThreeLevels(Points);
 
-  const pointsArray =
-    newPoints && newPoints[0].map((y, i) => [newPoints[1][i], y]);
+  const pointsArray = columnPairs(newPoints); // ('Points'(10 35 60)120): three lines at x=120, as in ⎕WC
 
   const rotationDegrees = fontProperties?.Rotate ? -(fontProperties.Rotate * (180 / Math.PI)) : 0;
 

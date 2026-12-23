@@ -782,3 +782,4 @@ export function containsRibbonButton(data) {
 
   return Object.values(data).some((value) => containsRibbonButton(value));
 }
+export * from "./columnPairs";

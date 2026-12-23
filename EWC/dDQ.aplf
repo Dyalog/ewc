@@ -55,7 +55,11 @@
      ⎕NQ(⊃obs)1001 e
  :EndFor
  :If USEHR ⍝ In Desktop mode, also DQ all the HTMLRenderers
-     obs,←pre∘,¨names,¨(modal∨types∊⊂'Form')/¨⊂'.HR'
+     :If ∧/(∊names)∊'.#' ⍝ every Form's: '.' and '#' name no object, and have no types
+         obs,←{⍵/⍨9=⌊⎕NC ⍵}('Form'∆WN caller),¨⊂'.HR' ⍝ ⎕NC of names, not of each: a simple name through a proxy is a DOMAIN ERROR
+     :Else
+         obs,←pre∘,¨((modal∨types∊⊂'Form')/names),¨⊂'.HR' ⍝ only those with an HTMLRenderer: a Locator has none
+     :EndIf
  :EndIf
 
  done←interrupt←0

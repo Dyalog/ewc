@@ -129,12 +129,12 @@
  DQTOKENS←⍬      ⍝ No tokens currently being DQ's
 
  HRBorder←39 16  ⍝ Additional space required for HR chrome
- MENUOffset←23 0 ⍝ Space to allow for menu
+ MENUOffset←25 0 ⍝ Height of the MenuBar the client draws inside a Form: MENUBAR_HEIGHT in Form.jsx
  NOIDQ←0         ⍝ Allow interactive DQ by default
  :If 0=⎕NC'PRIMARYFIRSTFORM' ⋄ PRIMARYFIRSTFORM←0 ⋄ :EndIf ⍝ see ∆WC: legacy ⎕WC apps cannot tag a Primary form
  WGID←0
  PENDINGWGIDS←⍬ ⍝ WGIDs whose replies are being waited for
- WG_TIMEOUT←3 ⍝ Seconds to wait for response
+ :If 0=⎕NC'WG_TIMEOUT' ⋄ WG_TIMEOUT←3 ⋄ :EndIf ⍝ Seconds to wait for a reply to ⎕WG: a setting, kept if made before Init
  SESSIONS←⍬ ⍬ ⍝ (IDs, Connections, SessionData)
  QUEUEIDS←QUEUEDATA←⍬
 

@@ -1,4 +1,4 @@
- {result}←processEvent ns;msgevent;Info;ID;Event;event;events;fns;info;fn;z;async;class;e;code;res;gui;shift;k;i;m;t;⎕TRAP;end;R;formClose;nc;id
+ {result}←processEvent ns;msgevent;Info;ID;Event;event;events;fns;info;fn;z;async;class;e;code;res;gui;shift;k;i;m;t;⎕TRAP;end;R;formClose;nc;id;conn
 
  :If 2=ns.⎕NC'CodeLocation'
      code←⍎ns.CodeLocation
@@ -101,7 +101,14 @@
 NOEVENT:
  :If 9=nc←gui.⎕NC ID ⍝ Form still exists
  :AndIf formClose←('Form'≡gui⍎ID,'.Type')∧'Close'≡Event
+     conn←2⊃getConnection gui ID
      gui.⎕EX ID               ⍝ Default processing = Expunge
+     :If ~USEHR               ⍝ In the page (Browser, Multi), the client draws the Form until told
+     :AndIf conn≥0
+         z←⎕NS'' ⋄ z.EX←⎕NS'' ⋄ z.EX.ID←,⊂ID
+         {}conn WSS.Send ⎕JSON z
+         'T'Log ⎕JSON z
+     :EndIf
  :EndIf
 
  :If 0=nc ⍝ Object is gone - do not return event

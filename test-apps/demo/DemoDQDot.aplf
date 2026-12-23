@@ -1,0 +1,9 @@
+ DemoDQDot connected
+⍝ eDQ'.' (every object, as ⎕DQ'.' does) returns the event of an object whose callback is 1.
+⍝ In Desktop mode it also DQs every Form's HTMLRenderer.
+ EWC.CONNECTED←connected
+
+ 'F1'eWC'Form' 'DQ dot'(50 50)(110 400)('Coord' 'Pixel')
+ 'F1.GO'eWC'Button' 'eDQ ''.'''(12 12)(24 120)('Event' 'Select' 'CBDQDot')
+ 'F1.DONE'eWC'Button' 'Done'(12 144)(24 120)('Event' 'Select' 1)
+ 'F1.RESULT'eWC'Label' ''(48 12)(22 376)

@@ -73,7 +73,7 @@
          (names values)←(i≠⍳≢names)∘/¨names values
      :EndIf
      :If (≢names)≥i←names⍳⊂'Size'
-         (⊃HR)⎕WS'Size'(HRBorder+i⊃values) ⍝ Resize the HTMLRenderer
+         (⊃HR)⎕WS'Size'(HRBorder+(i⊃values)+MENUOffset××≢'MenuBar'∆WN caller⍎Name) ⍝ Resize the HTMLRenderer, with room for a MenuBar
      :EndIf
      :If (≢names)≥i←names⍳⊂'Caption'
          (⊃HR)⎕WS'Caption'(i⊃values)

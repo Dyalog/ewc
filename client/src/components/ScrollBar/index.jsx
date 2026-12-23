@@ -359,7 +359,9 @@ const ScrollBar = ({ data }) => {
     position: 'absolute',
     ...(HScroll === -1 ? { top: HScroll === -1 && defaultPosn[0] !== undefined ? defaultPosn[0] : 0 } : { bottom: 0 }),
     left: HScroll === -1 && defaultPosn[1] !== undefined ? defaultPosn[1] : 0,
-    width: defaultSize[1] + 'px',
+    // Aligned to the bottom edge, a ⎕WC Scroll spans it, whatever its Size says;
+    // ('Size' 20 ⍬) asks for the default width, which arrives as an empty list
+    width: Align === 'Bottom' || !(Number(defaultSize[1]) > 0) ? '100%' : defaultSize[1] + 'px',
     height: defaultSize[0],
     display: Visible == 0 ? 'none' : 'block',
     ...attachStyle

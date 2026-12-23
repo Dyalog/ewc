@@ -30,13 +30,14 @@
   cursor: pointer;
   width: 'fit-content';
   height: auto;
+  white-space: nowrap; /* a caption is one line, as in a Windows menu */
 }
 
 .dropdown-item:hover {
   background-color: #e4e4e4 !important;
 }
 
-.menu-item:hover .dropdown {
+.menu-item:hover > .dropdown {
   display: block;
 }
 
@@ -46,4 +47,35 @@
   margin: 4px 0;
   border-top: 1px solid #c0c0c0;
   pointer-events: none;
+}
+
+/* A Menu inside a Menu: its items cascade to the side while it is hovered. */
+.menu-item .dropdown-item.dropdown-submenu {
+  position: relative;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.dropdown-submenu > .dropdown-submenu-caption::after {
+  content: '\25B8';
+  padding-left: 12px;
+}
+.menu-item .dropdown-submenu > .dropdown {
+  top: -11px;
+  left: 100%;
+}
+.dropdown-submenu:hover > .dropdown {
+  display: block;
+}
+.dropdown-submenu.inactive {
+  pointer-events: none;
+}
+
+/* A Menu with Align Right sits at the right-hand end of the bar: open it
+   leftwards, so that it is not cut off by the edge of the Form. */
+.menu-item.menu-right > .dropdown {
+  right: 0;
+}
+.menu-right .dropdown-submenu > .dropdown {
+  left: auto;
+  right: 100%;
 }
