@@ -101,7 +101,7 @@
                          hr←⍎form,'.HR'
                          CALLER←code
                          old←⍎form,'.(Posn,Size)'
-                         new←hr.Posn,hr.Size-HRBorder
+                         new←hr.Posn,hr.Size-HRBorder+MENUOffset××≢'MenuBar'∆WN form ⍝ the window holds the MenuBar too
                          :If old≢new
                              ∆NQ form 'Configure',new
                          :Else

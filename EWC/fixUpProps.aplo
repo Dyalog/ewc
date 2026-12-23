@@ -1,7 +1,7 @@
- values←names(type fixUpProps)values;special;i;ixs;ns;n;ix;val;c;v;m;txt;data;series
+ values←names(type fixUpProps)values;special;i;ixs;ns;n;ix;val;c;v;m;txt;data;series;kw;k
 ⍝ Massage properties that can have multiple formats into regular structures for JS
 
- special←'Event' 'Points' 'Radius' 'LWidth' 'LStyle' 'FStyle' 'Visible' 'Active' 'Interval' 'File' 'FileNames' 'Picture'  'TitleHeight' 'TitleWidth' 'Values' 'Input' 'Text' 'Start' 'End' 'Options' 'Series' 'Font' 'PName' 'CellFonts'
+ special←'Style' 'Coord' 'Align' 'EdgeStyle' 'Event' 'Points' 'Radius' 'LWidth' 'LStyle' 'FStyle' 'Visible' 'Active' 'Interval' 'File' 'FileNames' 'Picture'  'TitleHeight' 'TitleWidth' 'Values' 'Input' 'Text' 'Start' 'End' 'Options' 'Series' 'Font' 'PName' 'CellFonts'
  :If (⊂type)∊'rect' 'circle' 'ellipse' 'poly' 'font'
      special,←'FCol' 'BCol' 'FillCol' 'ArcMode' 'Start' 'End' 'Size'
  :EndIf
@@ -9,6 +9,16 @@
  (ns ixs)←↓⍉names[i]{⍺ ⍵}⌸i
  :For (n ix) :InEach (ns ixs)
      :Select ⊃n
+     :CaseList 'Style' 'Coord' 'Align' 'EdgeStyle'
+     ⍝ ⎕WC takes these keywords in any case ('MULTI', 'Bottom') and ⎕WG gives them back as below;
+     ⍝ the client compares them as given, so it is sent the canonical spelling
+         kw←'Multi' 'Single' 'Check' 'Radio' 'Push' 'Horz' 'Vert' 'Msg' 'Info' 'Query' 'Warn' 'Error'
+         kw,←'Pixel' 'ScaledPixel' 'RealPixel' 'Prop' 'Inherit' 'User' 'Left' 'Right' 'Top' 'Bottom' 'Center' 'Centre'
+         kw,←'None' 'Default' 'Plinth' 'Dialog' 'Recess' 'Groove' 'Ridge' 'Shadow' 'Simple' 'Drop' 'DropEdit'
+         :If isChar val←ix⊃values
+         :AndIf (≢kw)≥k←(⎕C kw)⍳⊂⎕C,val
+             (ix⊃values)←k⊃kw
+         :EndIf
      :Case 'Event'
          values[ix]←normaliseEvents values[ix]
      :Case 'Input'

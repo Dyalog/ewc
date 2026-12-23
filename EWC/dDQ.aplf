@@ -55,7 +55,7 @@
      ⎕NQ(⊃obs)1001 e
  :EndFor
  :If USEHR ⍝ In Desktop mode, also DQ all the HTMLRenderers
-     obs,←pre∘,¨names,¨(modal∨types∊⊂'Form')/¨⊂'.HR'
+     obs,←pre∘,¨((modal∨types∊⊂'Form')/names),¨⊂'.HR' ⍝ only those with an HTMLRenderer: a Locator has none
  :EndIf
 
  done←interrupt←0

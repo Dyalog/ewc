@@ -20,7 +20,7 @@
          names←(⊃args) ⎕WG 'Data'
          (done R)←processEvent R
      :EndIf
-     done∨←∧/0=caller.⎕NC names,{0=≢⍵:⍬ ⋄ ⍵.Event.ID}R ⍝ All DQ'd AND the target object gone?
+     done∨←∧/0=caller.⎕NC names,{0=≢⍵:⍬ ⋄ ⊂⍵.Event.ID}R ⍝ All DQ'd AND the target object gone? (⊂: the ID is one name, not one per letter)
      :If done
          ⎕NQ (⊃args) 1002 R ⍝ Terminate ∆DQ
      :EndIf

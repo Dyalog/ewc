@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./MessageBox.css";
 import { isElement } from "lodash";
 import { FcInfo } from "react-icons/fc";
@@ -10,15 +10,17 @@ const MsgBox = ({ data, onClose, isDesktop, options }) => {
   // console.log("msgbox", data, options?.Desktop);
   const { Caption, Text, Style, Btns } = data?.Properties;
   // console.log({ Caption, Text, Style, Btns, isDesktop });
+  // ⎕WC takes Style in any case ('INFO', 'Info', 'info')
+  const style = String(Style ?? "").toLowerCase();
   const Icon = () => {
-    switch (Style) {
-      case "Info":
+    switch (style) {
+      case "info":
         return <FcInfo className="icon info-icon" />;
-      case "Query":
+      case "query":
         return <HiQuestionMarkCircle className="icon question-icon" />;
-      case "Warn":
+      case "warn":
         return <PiWarningFill className="icon warning-icon"  />;
-      case "Error":
+      case "error":
         return <VscError className="icon error-icon" />;
       default:
         return "";
@@ -27,6 +29,12 @@ const MsgBox = ({ data, onClose, isDesktop, options }) => {
 
 
   let renderCheck = options.Desktop === 1 ? false : true
+
+  // In Desktop mode a MsgBox is a window of its own, with no header of its own
+  // drawn: its Caption is the window's title, as a Form's is
+  useEffect(() => {
+    if (!renderCheck && typeof Caption === "string" && Caption.length) document.title = Caption;
+  }, [Caption, renderCheck]);
   
   // let renderCheck = true
   return (
@@ -34,10 +42,13 @@ const MsgBox = ({ data, onClose, isDesktop, options }) => {
       <div className={`msgbox-container ${renderCheck? 'with-border': ''}`}>
         {renderCheck && <div className= "msgbox-header with-border">{Caption}</div>}
         <div className="msgbox-body">
-          {Style && Style !== "Msg" && (
+          {style && style !== "msg" && (
             <Icon/>
           )}
-          <span>{Text}</span>
+          {/* A nested Text is one line per item, as in ⎕WC; so is text with line breaks */}
+          <span style={{ whiteSpace: "pre-line" }}>
+            {Array.isArray(Text) ? Text.join("\n") : Text}
+          </span>
         </div>
         <div className={`msgbox-footer with-border`}>
           {Array.isArray(Btns) ? (
